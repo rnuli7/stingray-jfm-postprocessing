@@ -1,0 +1,150 @@
+#!/usr/bin/env bash
+#PBS -N stingray_vortex_phase
+#PBS -A ONRDC37792433
+#PBS -q standard_lg
+#PBS -l select=1:ncpus=192:mpiprocs=4:bigmem=1
+#PBS -l walltime=08:00:00
+#PBS -j oe
+#PBS -V
+#PBS -m abe
+#PBS -M nuli0001@umn.edu
+
+set -euo pipefail
+
+REPO_DIR="${REPO_DIR:-$PBS_O_WORKDIR}"
+OUTPUT_ROOT="${OUTPUT_ROOT:-/p/work/rnuli95/power_fix/flow_vortex_linkage/startup_asymmetry_study_freq_v2/phase_q900}"
+MINIFORGE="${MINIFORGE:-$HOME/miniforge3}"
+CASE_FILTER="${CASE_FILTER:-all}"
+Q_THRESHOLD="${Q_THRESHOLD:-900}"
+BODY_EXCLUSION_CELLS="${BODY_EXCLUSION_CELLS:-4.0}"
+MIN_COMPONENT_VOXELS="${MIN_COMPONENT_VOXELS:-128}"
+BODY_BOUNDS="${BODY_BOUNDS:--0.65:0.85:-0.45:0.45:-0.70:0.70}"
+PHASE_FRAMES="${PHASE_FRAMES:-84:94:105:115}"
+
+STARTUP_INLINE_CASE_DIR="${STARTUP_INLINE_CASE_DIR:-/p/work/rnuli95/power_fix/inline}"
+STARTUP_AMP_CASE_DIR="${STARTUP_AMP_CASE_DIR:-/p/work/rnuli95/power_fix/amp}"
+STARTUP_PHASE_CASE_DIR="${STARTUP_PHASE_CASE_DIR:-/p/work/rnuli95/power_fix/phase}"
+FREQUENCY_CASE_DIR="${FREQUENCY_CASE_DIR:-/p/work/rnuli95/power_fix/freq_v2}"
+
+candidate_prefixes=()
+[[ -n "${ENV_PREFIX:-}" ]] && candidate_prefixes+=("$ENV_PREFIX")
+candidate_prefixes+=(
+    "$MINIFORGE/envs/stingray-h5"
+    "$MINIFORGE/envs/surfsig"
+    "$HOME/.conda/envs/stingray-h5"
+)
+PYTHON=""
+for prefix in "${candidate_prefixes[@]}"; do
+    if [[ -x "$prefix/bin/python" ]]; then
+        ENV_PREFIX="$prefix"
+        PYTHON="$prefix/bin/python"
+        break
+    fi
+done
+if [[ -z "$PYTHON" ]]; then
+    echo "No compatible Python environment was found." >&2
+    echo "Run: bash $REPO_DIR/hpc/h5_analysis/setup_env.sh" >&2
+    exit 1
+fi
+
+ANALYZER="$REPO_DIR/scripts/analyze_h5_instability.py"
+if [[ ! -f "$ANALYZER" ]]; then
+    echo "Analyzer source not found: $ANALYZER" >&2
+    exit 1
+fi
+
+IFS=':' read -r -a body_bounds <<< "$BODY_BOUNDS"
+if [[ "${#body_bounds[@]}" -ne 6 ]]; then
+    echo "BODY_BOUNDS must contain six colon-separated values." >&2
+    exit 1
+fi
+IFS=':' read -r -a phase_frames <<< "$PHASE_FRAMES"
+if [[ "${#phase_frames[@]}" -eq 0 ]]; then
+    echo "PHASE_FRAMES must contain colon-separated frame IDs." >&2
+    exit 1
+fi
+
+for case_dir in \
+    "$STARTUP_INLINE_CASE_DIR" \
+    "$STARTUP_AMP_CASE_DIR" \
+    "$STARTUP_PHASE_CASE_DIR" \
+    "$FREQUENCY_CASE_DIR"; do
+    for required in DATA GRID.IN KINEMATICS.TXT RESTART_RIGID; do
+        if [[ ! -e "$case_dir/$required" ]]; then
+            echo "Required input does not exist: $case_dir/$required" >&2
+            exit 1
+        fi
+    done
+done
+
+JOB_SCRATCH="${PBS_JOBFS:-${TMPDIR:-/tmp}/stingray-vortex-phase-${PBS_JOBID:-$$}}"
+mkdir -p "$JOB_SCRATCH/matplotlib" "$OUTPUT_ROOT"
+export MPLBACKEND=Agg
+export MPLCONFIGDIR="$JOB_SCRATCH/matplotlib"
+export OMP_NUM_THREADS="${PBS_NCPUS:-4}"
+export OPENBLAS_NUM_THREADS="${PBS_NCPUS:-4}"
+export MKL_NUM_THREADS="${PBS_NCPUS:-4}"
+export NUMEXPR_NUM_THREADS="${PBS_NCPUS:-4}"
+export HDF5_USE_FILE_LOCKING=FALSE
+export PYTHONUNBUFFERED=1
+export PYTHONNOUSERSITE=1
+unset PYTHONHOME LD_LIBRARY_PATH HDF5_PLUGIN_PATH
+export PYTHONPATH="$REPO_DIR/src"
+
+echo "PBS job:        ${PBS_JOBID:-unknown}"
+echo "Host:           $(hostname)"
+echo "Repository:     $REPO_DIR"
+echo "Output root:    $OUTPUT_ROOT"
+echo "Case filter:    $CASE_FILTER"
+echo "Frames:         $PHASE_FRAMES"
+echo "Q threshold:    $Q_THRESHOLD"
+echo "Body exclusion: $BODY_EXCLUSION_CELLS cells"
+echo "Body bounds:    $BODY_BOUNDS"
+echo "Environment:    $ENV_PREFIX"
+echo "Started:        $(date -Is)"
+
+cd "$REPO_DIR"
+"$PYTHON" -c '
+import h5py, matplotlib, numpy, scipy
+built = h5py.version.hdf5_built_version_tuple
+runtime = h5py.version.hdf5_version_tuple
+print(f"Dependencies: ok; HDF5 built={built}, runtime={runtime}", flush=True)
+if built[:2] != runtime[:2]:
+    raise SystemExit("HDF5 ABI mismatch in the batch environment")
+'
+
+run_case() {
+    local case_id="$1"
+    local case_dir="$2"
+    local frequency_ratio="$3"
+    if [[ "$CASE_FILTER" != "all" && "$CASE_FILTER" != "$case_id" ]]; then
+        return
+    fi
+    local output_dir="$OUTPUT_ROOT/$case_id"
+    mkdir -p "$output_dir"
+    echo "[$case_id] frames ${phase_frames[*]}"
+    "$PYTHON" "$ANALYZER" analyze \
+        --data "$case_dir/DATA" \
+        --grid "$case_dir/GRID.IN" \
+        --kinematics "$case_dir/KINEMATICS.TXT" \
+        --rigid-root "$case_dir/RESTART_RIGID" \
+        --output-dir "$output_dir" \
+        --frames "${phase_frames[@]}" \
+        --frequency-ratio "$frequency_ratio" \
+        --body-bounds "${body_bounds[@]}" \
+        --body-exclusion-cells "$BODY_EXCLUSION_CELLS" \
+        --q-threshold "$Q_THRESHOLD" \
+        --min-component-voxels "$MIN_COMPONENT_VOXELS" \
+        --split-components-by-side \
+        --turn-side-sign -1 \
+        --modified-fin-side-sign 1 \
+        --max-tracking-distance 0.0 \
+        --no-plots
+}
+
+run_case startup_inline "$STARTUP_INLINE_CASE_DIR" 1.0
+run_case startup_amp "$STARTUP_AMP_CASE_DIR" 1.0
+run_case startup_phase "$STARTUP_PHASE_CASE_DIR" 1.0
+run_case freq_v2 "$FREQUENCY_CASE_DIR" 1.2
+
+echo "Finished:       $(date -Is)"

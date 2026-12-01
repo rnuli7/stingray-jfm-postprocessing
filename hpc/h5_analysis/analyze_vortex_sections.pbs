@@ -1,0 +1,134 @@
+#!/usr/bin/env bash
+#PBS -N stingray_vortex_sections
+#PBS -A ONRDC37792433
+#PBS -q standard_lg
+#PBS -l select=1:ncpus=192:mpiprocs=4:bigmem=1
+#PBS -l walltime=08:00:00
+#PBS -j oe
+#PBS -V
+#PBS -m abe
+#PBS -M nuli0001@umn.edu
+
+set -euo pipefail
+
+REPO_DIR="${REPO_DIR:-$PBS_O_WORKDIR}"
+MINIFORGE="${MINIFORGE:-$HOME/miniforge3}"
+ENV_PREFIX="${ENV_PREFIX:-$MINIFORGE/envs/stingray-h5}"
+PYTHON="$ENV_PREFIX/bin/python"
+
+VORTEX_PHASE_ROOT="${VORTEX_PHASE_ROOT:-/p/work/rnuli95/power_fix/flow_vortex_linkage/startup_asymmetry_study_freq_v2/phase_q900}"
+SURFACE_PHASE_ROOT="${SURFACE_PHASE_ROOT:-/p/work/rnuli95/power_fix/flow_surface_loading/startup_asymmetry_study_freq_v2/phase}"
+OUTPUT_ROOT="${OUTPUT_ROOT:-/p/work/rnuli95/power_fix/flow_vortex_linkage/startup_asymmetry_study_freq_v2/component_sections_q900}"
+REVIEW_ROOT="${REVIEW_ROOT:-$OUTPUT_ROOT/review}"
+REVIEW_PATH="${REVIEW_PATH:-$REVIEW_ROOT/vortex_component_review.csv}"
+CASE_FILTER="${CASE_FILTER:-all}"
+MAX_SIDE_RANK="${MAX_SIDE_RANK:-3}"
+RESOLUTION="${RESOLUTION:-181}"
+PLANE_SCALE="${PLANE_SCALE:-1.25}"
+Q_THRESHOLD="${Q_THRESHOLD:-900}"
+BODY_EXCLUSION_CELLS="${BODY_EXCLUSION_CELLS:-4.0}"
+BODY_BOUNDS="${BODY_BOUNDS:--0.65:0.85:-0.45:0.45:-0.70:0.70}"
+VTK_FORMAT="${VTK_FORMAT:-binary}"
+
+STARTUP_INLINE_CASE_DIR="${STARTUP_INLINE_CASE_DIR:-/p/work/rnuli95/power_fix/inline}"
+STARTUP_AMP_CASE_DIR="${STARTUP_AMP_CASE_DIR:-/p/work/rnuli95/power_fix/amp}"
+STARTUP_PHASE_CASE_DIR="${STARTUP_PHASE_CASE_DIR:-/p/work/rnuli95/power_fix/phase}"
+FREQUENCY_CASE_DIR="${FREQUENCY_CASE_DIR:-/p/work/rnuli95/power_fix/freq_v2}"
+
+if [[ ! -x "$PYTHON" ]]; then
+    echo "Python environment does not exist: $ENV_PREFIX" >&2
+    exit 1
+fi
+for required in \
+    "$REPO_DIR/scripts/plot_vortex_phase_results.py" \
+    "$REPO_DIR/scripts/analyze_vortex_sections.py" \
+    "$SURFACE_PHASE_ROOT/surface_loading_selections.csv"; do
+    if [[ ! -f "$required" ]]; then
+        echo "Required input does not exist: $required" >&2
+        exit 1
+    fi
+done
+
+IFS=':' read -r -a body_bounds <<< "$BODY_BOUNDS"
+if [[ "${#body_bounds[@]}" -ne 6 ]]; then
+    echo "BODY_BOUNDS must contain six colon-separated values." >&2
+    exit 1
+fi
+
+JOB_SCRATCH="${PBS_JOBFS:-${TMPDIR:-/tmp}/stingray-vortex-sections-${PBS_JOBID:-$$}}"
+mkdir -p "$JOB_SCRATCH/matplotlib" "$OUTPUT_ROOT" "$REVIEW_ROOT"
+export MPLBACKEND=Agg
+export MPLCONFIGDIR="$JOB_SCRATCH/matplotlib"
+export OMP_NUM_THREADS="${PBS_NCPUS:-4}"
+export OPENBLAS_NUM_THREADS="${PBS_NCPUS:-4}"
+export MKL_NUM_THREADS="${PBS_NCPUS:-4}"
+export NUMEXPR_NUM_THREADS="${PBS_NCPUS:-4}"
+export HDF5_USE_FILE_LOCKING=FALSE
+export PYTHONUNBUFFERED=1
+export PYTHONNOUSERSITE=1
+unset PYTHONHOME LD_LIBRARY_PATH HDF5_PLUGIN_PATH
+export PYTHONPATH="$REPO_DIR/src"
+
+echo "PBS job:       ${PBS_JOBID:-unknown}"
+echo "Host:          $(hostname)"
+echo "Repository:    $REPO_DIR"
+echo "Vortex input:  $VORTEX_PHASE_ROOT"
+echo "Surface input: $SURFACE_PHASE_ROOT"
+echo "Output:        $OUTPUT_ROOT"
+echo "Case filter:   $CASE_FILTER"
+echo "Review ranks:  $MAX_SIDE_RANK per side"
+echo "Resolution:    $RESOLUTION x $RESOLUTION"
+echo "Started:       $(date -Is)"
+
+cd "$REPO_DIR"
+"$PYTHON" -c '
+import h5py, numpy, pandas, scipy
+print(f"Dependencies: ok; HDF5 built={h5py.version.hdf5_built_version_tuple}, runtime={h5py.version.hdf5_version_tuple}", flush=True)
+if h5py.version.hdf5_built_version_tuple[:2] != h5py.version.hdf5_version_tuple[:2]:
+    raise SystemExit("HDF5 ABI mismatch in the batch environment")
+'
+
+# Rebuild unconditionally so a corrected pose cannot reuse a stale component
+# review from a previous body-frame convention.
+"$PYTHON" "$REPO_DIR/scripts/plot_vortex_phase_results.py" \
+    --vortex-dir "$VORTEX_PHASE_ROOT" \
+    --surface-results "$SURFACE_PHASE_ROOT" \
+    --output-dir "$REVIEW_ROOT"
+
+run_case() {
+    local case_id="$1"
+    local case_dir="$2"
+    if [[ "$CASE_FILTER" != "all" && "$CASE_FILTER" != "$case_id" ]]; then
+        return
+    fi
+    for required in DATA GRID.IN KINEMATICS.TXT RESTART_RIGID; do
+        if [[ ! -e "$case_dir/$required" ]]; then
+            echo "Required case input does not exist: $case_dir/$required" >&2
+            exit 1
+        fi
+    done
+    echo "[$case_id] extracting component-normal sections"
+    "$PYTHON" "$REPO_DIR/scripts/analyze_vortex_sections.py" \
+        --review "$REVIEW_PATH" \
+        --case-id "$case_id" \
+        --data "$case_dir/DATA" \
+        --grid "$case_dir/GRID.IN" \
+        --kinematics "$case_dir/KINEMATICS.TXT" \
+        --rigid-root "$case_dir/RESTART_RIGID" \
+        --output-dir "$OUTPUT_ROOT/$case_id" \
+        --max-side-rank "$MAX_SIDE_RANK" \
+        --body-bounds "${body_bounds[@]}" \
+        --body-exclusion-cells "$BODY_EXCLUSION_CELLS" \
+        --q-threshold "$Q_THRESHOLD" \
+        --min-component-voxels 128 \
+        --resolution "$RESOLUTION" \
+        --plane-scale "$PLANE_SCALE" \
+        --vtk-format "$VTK_FORMAT"
+}
+
+run_case startup_inline "$STARTUP_INLINE_CASE_DIR"
+run_case startup_phase "$STARTUP_PHASE_CASE_DIR"
+run_case startup_amp "$STARTUP_AMP_CASE_DIR"
+run_case freq_v2 "$FREQUENCY_CASE_DIR"
+
+echo "Finished:      $(date -Is)"

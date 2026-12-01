@@ -1,0 +1,137 @@
+#!/usr/bin/env bash
+#PBS -N stingray_flow_manifest
+#PBS -l select=1:ncpus=192:mpiprocs=192
+#PBS -l walltime=01:00:00
+#PBS -j oe
+
+set -euo pipefail
+
+REPO_DIR="${REPO_DIR:-$PBS_O_WORKDIR}"
+STUDY_ID="${STUDY_ID:-startup_asymmetry_study}"
+FREQUENCY_CASE_ID="${FREQUENCY_CASE_ID:-startup_freq}"
+FREQUENCY_DATA="${FREQUENCY_DATA:-${STARTUP_FREQ_DATA:-}}"
+MINIFORGE="${MINIFORGE:-$HOME/miniforge3}"
+
+if [[ "$FREQUENCY_CASE_ID" == "startup_freq" ]]; then
+    manifest_set="startup_asymmetry_study"
+else
+    manifest_set="startup_asymmetry_study_${FREQUENCY_CASE_ID}"
+fi
+default_manifest="$REPO_DIR/output/flow_event_manifest/$manifest_set/flow_event_manifest.csv"
+MANIFEST="${MANIFEST:-$default_manifest}"
+
+resolve_repo_path() {
+    local value="$1"
+    case "$value" in
+        PWD/*)
+            printf '%s/%s\n' "$REPO_DIR" "${value#PWD/}"
+            ;;
+        '$PWD'/*)
+            printf '%s/%s\n' "$REPO_DIR" "${value:5}"
+            ;;
+        ./*)
+            printf '%s/%s\n' "$REPO_DIR" "${value#./}"
+            ;;
+        /*)
+            printf '%s\n' "$value"
+            ;;
+        *)
+            printf '%s/%s\n' "$REPO_DIR" "$value"
+            ;;
+    esac
+}
+
+MANIFEST="$(resolve_repo_path "$MANIFEST")"
+OUTPUT_DIR="${OUTPUT_DIR:-$(dirname "$MANIFEST")}"
+OUTPUT_DIR="$(resolve_repo_path "$OUTPUT_DIR")"
+
+required_variables=(
+    STARTUP_INLINE_DATA
+    STARTUP_PHASE_DATA
+    STARTUP_AMP_DATA
+)
+for variable in "${required_variables[@]}"; do
+    if [[ -z "${!variable:-}" ]]; then
+        echo "Required variable is unset: $variable" >&2
+        exit 1
+    fi
+    if [[ ! -d "${!variable}" ]]; then
+        echo "H5 DATA directory does not exist: ${!variable}" >&2
+        exit 1
+    fi
+done
+if [[ -z "$FREQUENCY_DATA" ]]; then
+    echo "Set FREQUENCY_DATA (or legacy STARTUP_FREQ_DATA)." >&2
+    exit 1
+fi
+if [[ ! -d "$FREQUENCY_DATA" ]]; then
+    echo "Frequency H5 DATA directory does not exist: $FREQUENCY_DATA" >&2
+    exit 1
+fi
+if [[ ! -f "$MANIFEST" ]]; then
+    echo "Input manifest does not exist: $MANIFEST" >&2
+    echo "Expected default for FREQUENCY_CASE_ID=$FREQUENCY_CASE_ID:" >&2
+    echo "  $default_manifest" >&2
+    echo "Sync or generate the manifest before submitting this remap job." >&2
+    exit 1
+fi
+
+candidate_prefixes=()
+[[ -n "${ENV_PREFIX:-}" ]] && candidate_prefixes+=("$ENV_PREFIX")
+candidate_prefixes+=(
+    "$MINIFORGE/envs/stingray-h5"
+    "$MINIFORGE/envs/surfsig"
+    "$HOME/.conda/envs/stingray-h5"
+)
+PYTHON=""
+for prefix in "${candidate_prefixes[@]}"; do
+    if [[ -x "$prefix/bin/python" ]]; then
+        ENV_PREFIX="$prefix"
+        PYTHON="$prefix/bin/python"
+        break
+    fi
+done
+if [[ -z "$PYTHON" ]]; then
+    echo "No compatible Python environment was found." >&2
+    printf '  %s\n' "${candidate_prefixes[@]}" >&2
+    exit 1
+fi
+
+JOB_SCRATCH="${PBS_JOBFS:-${TMPDIR:-/tmp}/stingray-flow-manifest-${PBS_JOBID:-$$}}"
+mkdir -p "$JOB_SCRATCH/matplotlib" "$OUTPUT_DIR"
+export MPLBACKEND=Agg
+export MPLCONFIGDIR="$JOB_SCRATCH/matplotlib"
+export HDF5_USE_FILE_LOCKING=FALSE
+export PYTHONUNBUFFERED=1
+export PYTHONNOUSERSITE=1
+unset PYTHONHOME LD_LIBRARY_PATH HDF5_PLUGIN_PATH
+export PYTHONPATH="$REPO_DIR/src"
+
+echo "PBS job:       ${PBS_JOBID:-unknown}"
+echo "Host:          $(hostname)"
+echo "Repository:    $REPO_DIR"
+echo "Manifest:      $MANIFEST"
+echo "Output:        $OUTPUT_DIR"
+echo "Environment:   $ENV_PREFIX"
+echo "Started:       $(date -Is)"
+
+cd "$REPO_DIR"
+"$PYTHON" -c '
+import h5py, numpy, pandas
+built = h5py.version.hdf5_built_version_tuple
+runtime = h5py.version.hdf5_version_tuple
+print(f"Dependencies: ok; HDF5 built={built}, runtime={runtime}", flush=True)
+if built[:2] != runtime[:2]:
+    raise SystemExit("HDF5 ABI mismatch in the batch environment")
+'
+
+"$PYTHON" scripts/remap_flow_manifest_h5.py \
+    --manifest "$MANIFEST" \
+    --study "$STUDY_ID" \
+    --output-dir "$OUTPUT_DIR" \
+    --h5-dir "startup_inline=$STARTUP_INLINE_DATA" \
+    --h5-dir "startup_phase=$STARTUP_PHASE_DATA" \
+    --h5-dir "startup_amp=$STARTUP_AMP_DATA" \
+    --h5-dir "$FREQUENCY_CASE_ID=$FREQUENCY_DATA"
+
+echo "Finished:      $(date -Is)"

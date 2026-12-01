@@ -1,0 +1,102 @@
+#!/usr/bin/env bash
+#PBS -N stingray_h5_sparse
+#PBS -l select=1:ncpus=192:mpiprocs=4:bigmem=1
+#PBS -l walltime=08:00:00
+#PBS -j oe
+
+set -euo pipefail
+
+REPO_DIR="${REPO_DIR:-$PBS_O_WORKDIR}"
+CASE_DIR="${CASE_DIR:-/p/work/rnuli95/power_fix/freq_v2}"
+OUTPUT_DIR="${OUTPUT_DIR:-$CASE_DIR/h5_frequency_diagnostics/sparse}"
+MINIFORGE="${MINIFORGE:-$HOME/miniforge3}"
+
+# Use an explicit prefix when supplied. Otherwise prefer this project's env,
+# then reuse the dependency-compatible Surface_Features environment.
+candidate_prefixes=()
+[[ -n "${ENV_PREFIX:-}" ]] && candidate_prefixes+=("$ENV_PREFIX")
+candidate_prefixes+=(
+    "$MINIFORGE/envs/stingray-h5"
+    "$MINIFORGE/envs/surfsig"
+    "$HOME/.conda/envs/stingray-h5"
+)
+PYTHON=""
+for prefix in "${candidate_prefixes[@]}"; do
+    if [[ -x "$prefix/bin/python" ]]; then
+        ENV_PREFIX="$prefix"
+        PYTHON="$prefix/bin/python"
+        break
+    fi
+done
+if [[ -z "$PYTHON" ]]; then
+    echo "No compatible Python environment was found." >&2
+    echo "Checked:" >&2
+    printf '  %s\n' "${candidate_prefixes[@]}" >&2
+    echo "Run: bash $REPO_DIR/hpc/h5_analysis/setup_env.sh" >&2
+    echo "or submit with -v ENV_PREFIX=/actual/environment/prefix" >&2
+    exit 1
+fi
+
+ANALYZER="$REPO_DIR/scripts/analyze_h5_instability.py"
+if [[ ! -f "$ANALYZER" ]]; then
+    echo "Analyzer source not found: $ANALYZER" >&2
+    echo "REPO_DIR must point to the stingray-jfm-postprocessing checkout." >&2
+    exit 1
+fi
+
+for required in \
+    "$CASE_DIR/DATA" \
+    "$CASE_DIR/GRID.IN" \
+    "$CASE_DIR/KINEMATICS.TXT" \
+    "$CASE_DIR/RESTART_RIGID"; do
+    if [[ ! -e "$required" ]]; then
+        echo "Required input does not exist: $required" >&2
+        exit 1
+    fi
+done
+
+mkdir -p "$OUTPUT_DIR"
+
+JOB_SCRATCH="${PBS_JOBFS:-${TMPDIR:-/tmp}/stingray-h5-${PBS_JOBID:-$$}}"
+mkdir -p "$JOB_SCRATCH/matplotlib"
+export MPLBACKEND=Agg
+export MPLCONFIGDIR="$JOB_SCRATCH/matplotlib"
+export OMP_NUM_THREADS="${PBS_NCPUS:-4}"
+export OPENBLAS_NUM_THREADS="${PBS_NCPUS:-4}"
+export MKL_NUM_THREADS="${PBS_NCPUS:-4}"
+export NUMEXPR_NUM_THREADS="${PBS_NCPUS:-4}"
+export HDF5_USE_FILE_LOCKING=FALSE
+export PYTHONUNBUFFERED=1
+export PYTHONNOUSERSITE=1
+unset PYTHONHOME LD_LIBRARY_PATH HDF5_PLUGIN_PATH
+export PYTHONPATH="$REPO_DIR/src"
+
+echo "PBS job:       ${PBS_JOBID:-unknown}"
+echo "Host:          $(hostname)"
+echo "Repository:    $REPO_DIR"
+echo "Case:          $CASE_DIR"
+echo "Output:        $OUTPUT_DIR"
+echo "Environment:   $ENV_PREFIX"
+echo "Python:        $PYTHON"
+echo "Started:       $(date -Is)"
+
+cd "$REPO_DIR"
+
+"$PYTHON" -c '
+import h5py, matplotlib, numpy, scipy
+built = h5py.version.hdf5_built_version_tuple
+runtime = h5py.version.hdf5_version_tuple
+print(f"Python dependencies: ok; HDF5 built={built}, runtime={runtime}", flush=True)
+if built[:2] != runtime[:2]:
+    raise SystemExit("HDF5 ABI mismatch remains after cleaning the batch environment")
+'
+
+"$PYTHON" "$ANALYZER" analyze \
+    --data "$CASE_DIR/DATA" \
+    --grid "$CASE_DIR/GRID.IN" \
+    --kinematics "$CASE_DIR/KINEMATICS.TXT" \
+    --rigid-root "$CASE_DIR/RESTART_RIGID" \
+    --output-dir "$OUTPUT_DIR" \
+    --frames 120 130 135 138 139 140 141 142 145 150 160 170 180 188 196 202
+
+echo "Finished:      $(date -Is)"

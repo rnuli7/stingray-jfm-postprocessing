@@ -1,0 +1,14 @@
+                                     Comparing Power Requirement
+v Amplitude modulation creates a persistent loading asymmetry, whereas phase modulation shifts the dominant pressure footprint with gait
+  timing.
+
+
+                                                              $
+                                                            d𝑀!,# = 𝑟% d𝐹& − 𝑟& d𝐹% .
+         Adverse yaw                        Favorable yaw                               Adverse yaw                         Favorable yaw
+
+
+
+
+                                                                     18             DEPARTMENT OF MECHANICAL ENGINEERING & ST. ANTHONY FALLS LABORATORY
+

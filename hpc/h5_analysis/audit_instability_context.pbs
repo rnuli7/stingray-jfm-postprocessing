@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+#PBS -N stingray_event_context
+#PBS -l select=1:ncpus=192:mpiprocs=4:bigmem=1
+#PBS -l walltime=01:00:00
+#PBS -j oe
+
+set -euo pipefail
+
+REPO_DIR="${REPO_DIR:-${PBS_O_WORKDIR:?Set REPO_DIR}}"
+CASE_ROOT="${CASE_ROOT:-/p/work/rnuli95/power_fix}"
+ENV_PREFIX="${ENV_PREFIX:-$HOME/miniforge3/envs/stingray-h5}"
+OUTPUT_DIR="${OUTPUT_DIR:-$CASE_ROOT/frequency_instability_context}"
+PYTHON="$ENV_PREFIX/bin/python"
+if [[ ! -x "$PYTHON" ]]; then
+    echo "Environment Python not executable: $PYTHON" >&2
+    exit 1
+fi
+for case in inline amp phase freq_v2; do
+    if [[ ! -f "$CASE_ROOT/$case/KINEMATICS.TXT" ]]; then
+        echo "Missing $CASE_ROOT/$case/KINEMATICS.TXT" >&2
+        exit 1
+    fi
+done
+
+# No programming-environment module switch or inherited HDF5 library paths.
+unset PYTHONHOME PYTHONPATH LD_LIBRARY_PATH HDF5_PLUGIN_PATH
+export PYTHONNOUSERSITE=1
+export PYTHONPATH="$REPO_DIR/src"
+export MPLBACKEND=Agg
+export MPLCONFIGDIR="${TMPDIR:-/tmp}/stingray-context-${PBS_JOBID:-$$}"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+mkdir -p "$MPLCONFIGDIR" "$OUTPUT_DIR"
+
+cd "$REPO_DIR"
+echo "Case root: $CASE_ROOT"
+echo "Output:    $OUTPUT_DIR"
+echo "Python:    $PYTHON"
+"$PYTHON" -c '
+import h5py
+built = h5py.version.hdf5_built_version_tuple
+runtime = h5py.version.hdf5_version_tuple
+print("HDF5:", built, runtime, flush=True)
+if built[:2] != runtime[:2]:
+    raise SystemExit("HDF5 ABI mismatch: use the dedicated stingray-h5 environment")
+'
+"$PYTHON" scripts/audit_frequency_instability_context.py \
+    --case-root "$CASE_ROOT" \
+    --output-dir "$OUTPUT_DIR"
