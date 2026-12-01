@@ -1,0 +1,19 @@
+metric,target_time,target_value,control_case,matched_time,matched_value,absolute_mismatch,within_control_range,matched_dt_ratio,caveat
+yaw_integral_proxy_deg,1.4,13.243208874456482,inline,0.9590000000000001,3.26830822433285e-05,13.243176191374237,False,1.0181491538444696,Single scalar only; does not match full orientation or flow history.
+yaw_integral_proxy_deg,1.4,13.243208874456482,amp,2.097,13.239329142348558,0.0038797321079240277,True,1.0213803902066323,Single scalar only; does not match full orientation or flow history.
+yaw_integral_proxy_deg,1.4,13.243208874456482,phase,0.8,-0.08144540642545736,13.324654280881939,False,0.9427043393692716,Single scalar only; does not match full orientation or flow history.
+yaw_rate_maneuver,1.4,0.19442684566267676,inline,0.887,0.002060861471349978,0.19236598419132678,False,0.966906833703792,Single scalar only; does not match full orientation or flow history.
+yaw_rate_maneuver,1.4,0.19442684566267676,amp,2.505,0.18858269417810633,0.005844151484570431,False,1.077292268751283,Single scalar only; does not match full orientation or flow history.
+yaw_rate_maneuver,1.4,0.19442684566267676,phase,0.966,0.01322599996465793,0.18120084569801884,False,1.0254171797599296,Single scalar only; does not match full orientation or flow history.
+Cx,1.4,2.165919280401132,inline,1.453,2.1661893332546875,0.0002700528535557467,True,1.09004806769283,Single scalar only; does not match full orientation or flow history.
+Cx,1.4,2.165919280401132,amp,1.3800000000000001,2.165859221748679,6.005865245262143e-05,True,1.003573338346732,Single scalar only; does not match full orientation or flow history.
+Cx,1.4,2.165919280401132,phase,1.502,2.1657253676812873,0.0001939127198444801,True,1.059678570429189,Single scalar only; does not match full orientation or flow history.
+Cz,1.4,1.9308097254983845,inline,0.8,2.200328164994196,0.26951843949581145,False,1.0497111481393144,Single scalar only; does not match full orientation or flow history.
+Cz,1.4,1.9308097254983845,amp,1.598,1.9306752130077955,0.00013451249058893389,True,1.0286483683438898,Single scalar only; does not match full orientation or flow history.
+Cz,1.4,1.9308097254983845,phase,1.746,2.1510701039475717,0.22026037844918722,False,1.0021427471944961,Single scalar only; does not match full orientation or flow history.
+forward_speed,1.4,1.1337436312729707,inline,1.222,1.1336476019104158,9.6029362554928e-05,True,1.1604216380047798,Single scalar only; does not match full orientation or flow history.
+forward_speed,1.4,1.1337436312729707,amp,1.0,1.1336045192538882,0.00013911201908256565,True,1.133852099172024,Single scalar only; does not match full orientation or flow history.
+forward_speed,1.4,1.1337436312729707,phase,1.301,1.1337430559358275,5.753371432604126e-07,True,1.0360034004089351,Single scalar only; does not match full orientation or flow history.
+spanwise_speed,1.4,0.49946945540219334,inline,0.887,-0.0007966804342525717,0.5002661358364459,False,0.966906833703792,Single scalar only; does not match full orientation or flow history.
+spanwise_speed,1.4,0.49946945540219334,amp,2.066,0.49959725250795867,0.000127797105765326,True,1.1407046198663429,Single scalar only; does not match full orientation or flow history.
+spanwise_speed,1.4,0.49946945540219334,phase,0.849,0.06199262077266783,0.4374768346295255,False,0.9926485404832136,Single scalar only; does not match full orientation or flow history.

@@ -1,0 +1,739 @@
+\section{Results} \label{results}
+
+\subsection{In-line swimming baseline} \label{swim_perform}
+
+The swimming performance of the stingray was first evaluated for symmetric
+in-line swimming. After the initial transient, the swimmer approaches a
+quasi-periodic propulsive state in which the forward velocity, hydrodynamic
+force and input power fluctuate at the prescribed pectoral-fin undulation
+frequency. Similar to previous self-propelled simulations of stingray
+locomotion, the streamwise force alternates between thrust-producing and
+drag-producing portions of each cycle, while its cycle average approaches the
+value required to balance the mean hydrodynamic resistance.
+
+For the in-line case, the swimmer maintains an approximately straight
+trajectory, with only small departures in the transverse directions. The
+streamwise velocity increases from rest during startup and subsequently
+approaches a nearly constant cycle-averaged value. The remaining periodic
+variation is associated with the phase-dependent hydrodynamic loading generated
+as the travelling wave passes over the pectoral disc. This response provides
+the symmetric reference against which the startup asymmetry cases are compared
+below.
+
+\begin{figure}
+  \centering
+  \includegraphics[width=0.78\textwidth]{figures/swim_perf_u.pdf}
+  \caption{Time history of the forward swimming velocity for the symmetric
+  in-line swimmer ($Re=13\,500$ and $St=0.34$). The forward velocity is
+  reported as $U~(L~\mathrm{s}^{-1})$, and time is normalized by the
+  undulation period $T$. The swimmer accelerates from rest and approaches a
+  quasi-periodic swimming state after the initial transient. The inset shows
+  the velocity variation over the later cycles.}
+  \label{fig:swim_perf_u}
+\end{figure}
+
+The corresponding force history remains strongly phase dependent throughout
+the undulation cycle. Peaks in streamwise force occur when the local fin
+deformation and surface orientation establish favourable pressure differences
+across the pectoral disc. The periodic change between positive and negative
+streamwise loading produces the small cycle-scale variations in $U$, whereas
+the near-zero cycle-averaged streamwise force in the developed state is
+consistent with self-propelled force balance.
+
+\begin{figure}
+  \centering
+  \includegraphics[width=0.78\textwidth]{figures/swim_perf_fx.pdf}
+  \caption{Time history of the streamwise force coefficient for the symmetric
+  in-line swimmer. The force coefficient $C_{F_x}$ is normalized by
+  $\rho U_{\mathrm{ref}}^2L^2$, where $\rho$ is the fluid density,
+  $U_{\mathrm{ref}}$ is the reference swimming speed and $L$ is the disc
+  length. Time is normalized by the undulation period $T$. The oscillations
+  show the alternating thrust- and drag-producing portions of the prescribed
+  pectoral-fin cycle.}
+  \label{fig:swim_perf_fx}
+\end{figure}
+
+\subsection{Startup trajectory and translational response}
+\label{startup_kinematics}
+
+We next consider the three cases in which asymmetry is applied from the start
+of the simulation. Figure~\ref{fig:startup_kinematics} combines the accumulated
+centre-of-mass trajectory with the instantaneous streamwise and spanwise
+velocities. The three panels are related through
+%
+\begin{equation}
+  \frac{\mathrm{d}(x-x_0)}{\mathrm{d}t}=U,
+  \qquad
+  \frac{\mathrm{d}(z-z_0)}{\mathrm{d}t}=W,
+  \label{eq:trajectory_velocity_relation}
+\end{equation}
+%
+so that the trajectory provides the time-integrated response to the velocity
+histories. This distinction is important: a large oscillatory value of $W$
+need not produce a large net spanwise displacement if successive portions of
+the response cancel.
+
+\begin{figure}
+  \centering
+  \includegraphics[width=\textwidth]{figures/kinematics.pdf}
+  \caption{Centre-of-mass trajectory and translational velocity during startup
+  for the in-line, phase-, amplitude- and frequency-modified swimmers.
+  (a) Trajectory in the streamwise--spanwise plane, expressed relative to the
+  initial centre-of-mass position. Open triangles mark the initial positions,
+  filled symbols mark the final retained samples and arrows indicate the
+  direction of increasing time; (b) forward swimming velocity
+  $U~(L~\mathrm{s}^{-1})$; and (c) spanwise velocity
+  $W~(L~\mathrm{s}^{-1})$. Time is normalized by the base undulation period
+  $T$. The frequency-modified record is shown only over its retained time
+  interval; consequently, its terminal position in (a) should not be compared
+  with the other terminal positions as an equal-duration displacement.}
+  \label{fig:startup_kinematics}
+\end{figure}
+
+The in-line swimmer remains close to $z-z_0=0$ while accelerating in the
+streamwise direction, confirming that the symmetric gait introduces negligible
+spanwise drift. The three asymmetric gaits separate rapidly from this baseline,
+but they do so in different ways. Phase modulation initially produces a small
+positive $W$, followed by a reversal at approximately $t/T=4$. The associated
+cancellation leaves only a modest net spanwise displacement over the plotted
+interval. Amplitude modulation instead maintains predominantly positive $W$,
+and therefore produces a sustained displacement towards positive $z$. The
+frequency-modified swimmer develops the largest positive spanwise velocity and
+the greatest spanwise displacement over its available record, although its
+response also contains the largest cycle-scale oscillations.
+
+The streamwise histories in figure~\ref{fig:startup_kinematics}(b) show that
+maneuver generation also changes forward swimming performance. The in-line and
+phase-modified cases approach similar late-time values of $U$, whereas the
+amplitude-modified case approaches a somewhat lower forward speed. The
+frequency-modified case accelerates more slowly and its retained record shows a
+late reduction in $U$. The frequency case must therefore be interpreted as a
+strong but comparatively unsteady translational response rather than as a
+directly equivalent terminal state.
+
+\subsection{Cycle-resolved force and power partitioning}
+\label{cycle_averaged_loads}
+
+The startup evolution of the hydrodynamic loading is isolated from the
+within-cycle oscillations by computing a time-weighted average over every
+completed base cycle. For a quantity $q(t)$, the value assigned to cycle $n$ is
+%
+\begin{equation}
+  \langle q\rangle_{T,n}
+  =\frac{1}{T}\int_{nT}^{(n+1)T}q(t)\,\mathrm{d}t,
+  \label{eq:cycle_average_definition}
+\end{equation}
+%
+and is plotted at the cycle centre, $t/T=n+1/2$. Values at the integer cycle
+boundaries are obtained by interpolation before integration, so variations in
+the solver output time step do not bias the average.
+
+Figure~\ref{fig:cycle_average_fx} shows that all four swimmers generate a large
+positive streamwise force during the first cycle, when the body is accelerating
+from rest. The total $\langle F_x\rangle_T$ then decreases rapidly as $U$
+increases and the hydrodynamic resistance grows. The in-line and phase-modified
+cases approach a small positive streamwise balance over the latest plotted
+cycles. The amplitude-modified case approaches zero, whereas the frequency-
+modified case becomes negative from approximately the fourth cycle onwards.
+This negative streamwise impulse is consistent with the late reduction in $U$
+in figure~\ref{fig:startup_kinematics}(b).
+
+\begin{figure}
+  \centering
+  \includegraphics[width=\textwidth]{figures/fx_cycle_average.pdf}
+  \caption{Evolution of the completed-cycle averages of the streamwise force.
+  (a) Total force, $\langle F_x\rangle_T$; (b) right-fin contribution,
+  $\langle F_{x,\mathrm{R}}\rangle_T$; (c) left-fin contribution,
+  $\langle F_{x,\mathrm{L}}\rangle_T$; and (d) bilateral imbalance,
+  $\Delta\langle F_x\rangle_T=
+  \langle F_{x,\mathrm{R}}\rangle_T-
+  \langle F_{x,\mathrm{L}}\rangle_T$. Each marker is placed at the centre
+  $t/T=n+1/2$ of a completed base cycle. Positive $F_x$ acts in the forward
+  swimming direction. The frequency-modified series ends at the final retained
+  complete cycle before the contaminated portion of that record.}
+  \label{fig:cycle_average_fx}
+\end{figure}
+
+The fin-resolved curves explain how similar total forces can arise from
+different bilateral loading. In the in-line case, the right and left
+contributions remain equal, giving
+$\Delta\langle F_x\rangle_T\simeq0$. Phase modulation produces a small positive
+imbalance because the right-fin contribution remains slightly larger. In the
+amplitude- and frequency-modified cases the imbalance is negative, indicating
+that the left fin supplies the larger forward-directed contribution. For
+amplitude modulation, the left-fin contribution remains positive while the
+right-fin contribution becomes negative at later times. Frequency modulation
+produces the same sign of imbalance earlier and more strongly, and the combined
+bilateral loading eventually gives a negative total $\langle F_x\rangle_T$.
+
+The corresponding maneuver-direction force is shown in
+figure~\ref{fig:cycle_average_fz}. Although the individual fin loads are large,
+the in-line value of $\langle F_z\rangle_T$ remains approximately zero because
+the positive right-fin and negative left-fin contributions cancel. This makes
+the bilateral magnitude difference
+%
+\begin{equation}
+  \Delta\langle |F_z|\rangle_T
+  =\langle |F_{z,\mathrm{R}}|\rangle_T
+  -\langle |F_{z,\mathrm{L}}|\rangle_T
+  \label{eq:lateral_force_imbalance}
+\end{equation}
+%
+a more useful measure of fin-load asymmetry than the signed difference for this
+component.
+
+\begin{figure}
+  \centering
+  \includegraphics[width=\textwidth]{figures/fz_cycle_average.pdf}
+  \caption{Evolution of the completed-cycle averages of the spanwise force.
+  (a) Total force, $\langle F_z\rangle_T$; (b) right-fin contribution,
+  $\langle F_{z,\mathrm{R}}\rangle_T$; (c) left-fin contribution,
+  $\langle F_{z,\mathrm{L}}\rangle_T$; and (d) bilateral load-magnitude
+  imbalance, $\Delta\langle |F_z|\rangle_T=
+  \langle |F_{z,\mathrm{R}}|\rangle_T-
+  \langle |F_{z,\mathrm{L}}|\rangle_T$. Positive $F_z$ is aligned with the
+  intended maneuver direction, and markers denote the centres of completed
+  base cycles. The frequency-modified series ends at its final retained complete
+  cycle.}
+  \label{fig:cycle_average_fz}
+\end{figure}
+
+Amplitude modulation produces a positive $\langle F_z\rangle_T$ throughout the
+record. It increases over the first three cycles and then decreases gradually,
+remaining positive at the end of the plotted interval. Frequency modulation
+generates the largest positive maneuver force, which rises through the startup
+and remains high over its final retained cycles. Its positive value results
+primarily from a strongly reduced opposing contribution from the left fin,
+rather than from a uniquely large right-fin load. Phase modulation behaves in
+the opposite manner: its initially positive $\langle F_z\rangle_T$ decays,
+crosses zero and becomes increasingly negative. This force reversal directly
+explains the reversal of $W$ in figure~\ref{fig:startup_kinematics}(c). The sign
+of $\Delta\langle |F_z|\rangle_T$ cleanly distinguishes these mechanisms: it is
+positive for amplitude and frequency modulation, negative at later times for
+phase modulation, and approximately zero for in-line swimming.
+
+The energetic input is calculated from the instantaneous solver power as
+$P_{\mathrm{in}}=|P|$, where $P=P_x+P_y+P_z$. Thus $P_{\mathrm{in}}$ measures
+the magnitude of the mechanical power associated with the prescribed motion
+and does not allow positive and negative signed-work intervals to cancel. Its
+cycle average and bilateral partition are shown in
+figure~\ref{fig:cycle_average_pin}.
+
+\begin{figure}
+  \centering
+  \includegraphics[width=\textwidth]{figures/pin_cycle_average.pdf}
+  \caption{Evolution of the completed-cycle averages of the mechanical input
+  power: (a) total input power, $\langle P_{\mathrm{in}}\rangle_T$;
+  (b) right-fin contribution,
+  $\langle P_{\mathrm{in},\mathrm{R}}\rangle_T$; (c) left-fin contribution,
+  $\langle P_{\mathrm{in},\mathrm{L}}\rangle_T$; and (d) bilateral power
+  imbalance, $\Delta\langle P_{\mathrm{in}}\rangle_T=
+  \langle P_{\mathrm{in},\mathrm{R}}\rangle_T-
+  \langle P_{\mathrm{in},\mathrm{L}}\rangle_T$. Here
+  $P_{\mathrm{in}}=|P_x+P_y+P_z|$, and markers denote the centres of completed
+  base cycles. The frequency-modified series ends at its final retained complete
+  cycle.}
+  \label{fig:cycle_average_pin}
+\end{figure}
+
+The input power is largest during the initialization cycle and decreases as the
+startup transient weakens. Phase modulation requires the least power over the
+plotted interval, but its low cost is accompanied by weak and eventually
+opposing maneuver-direction force. Amplitude modulation remains above the
+in-line power requirement and approaches a nearly constant late-cycle value.
+The frequency-modified power initially decreases but rises again over its final
+two retained cycles, ultimately becoming the largest of the four cases. Its
+finwise power imbalance also changes sign: the left fin dominates initially,
+whereas the right-fin contribution becomes larger later. This sign change is a
+signature of the changing relative phase between fins with unequal frequencies
+and shows why a single terminal power value is insufficient to describe this
+gait.
+
+\subsection{Prescribed gait and trailing-edge kinematics}
+\label{prescribed_gait}
+
+The force and power phase histories are interpreted using the prescribed
+surface motion rather than a single nominal fin-tip signal. The amplitude
+envelope varies with both body-fixed streamwise and spanwise position, and the
+posterior edge is curved. Away from the narrow midline blending region, the
+vertical displacement imposed on either fin can be written as
+%
+\begin{equation}
+  d(x,z,t)=\sigma\alpha A(x,z)S(t)\cos\Theta,
+  \qquad
+  \Theta=kx-2\pi ft+\delta,
+  \label{eq:gait_displacement}
+\end{equation}
+%
+with the source-consistent vertical velocity
+%
+\begin{equation}
+  v_y(x,z,t)=\sigma\alpha A(x,z)
+  \left[S'_{\mathrm{src}}(t)\cos\Theta
+  +2\pi fS(t)\sin\Theta\right].
+  \label{eq:gait_velocity}
+\end{equation}
+%
+Here $A(x,z)$ is the prescribed spatial envelope, $S(t)$ is the startup ramp,
+$k$ is the streamwise wavenumber, $f$ and $\delta$ are the local frequency and
+phase, $\alpha$ is the amplitude multiplier and $\sigma$ applies the fin-side
+sign convention. The surface maps considered below show the settled gait, for
+which $S=1$. The right fin uses the base rule in all four cases. Relative to
+that rule, the modified left fin has $\alpha_L=1.2$ for amplitude modulation,
+$f_L=1.2f_b$ for frequency modulation and $\delta_L=\pi/2$ for phase
+modulation.
+
+Figure~\ref{fig:gait_geometry} shows why spatial reduction is required. The
+largest values of $A/L$ occur over the distal fin regions, whereas the envelope
+is much smaller near the body midline. Moreover, the trailing edge is not a
+straight constant-$x$ line. It is extracted from the surface mesh as the
+posterior planform envelope
+%
+\begin{equation}
+  x_{\mathrm{TE}}(z)=\max\{x:(x,z)\in S\},
+  \label{eq:trailing_edge_geometry}
+\end{equation}
+%
+using intersections of the mesh edges with uniformly spaced spanwise stations.
+This curved $x_{\mathrm{TE}}(z)$ is used to evaluate the local travelling-wave
+phase and all trailing-edge reductions.
+
+\begin{figure}
+  \centering
+  \includegraphics[width=0.86\textwidth]{figures/gait_base.pdf}
+  \caption{Geometry used to reduce the prescribed stingray gait: (a) spatial
+  amplitude envelope $A(x,z)/L$ evaluated over the undeformed planform;
+  (b) curved posterior trailing edge $x_{\mathrm{TE}}(z)/L$ extracted from the
+  surface mesh and shown in red. Coordinates are measured relative to the
+  amplitude-envelope centre and normalized by the disc length $L$. The entire
+  surface is assigned to the left ($z_{\mathrm{rel}}\geq0$) or right
+  ($z_{\mathrm{rel}}<0$) pectoral fin; no separate body region is removed.}
+  \label{fig:gait_geometry}
+\end{figure}
+
+Two complementary spatial averages are used. For a surface field $g$ on
+pectoral side $p\in\{\mathrm{L},\mathrm{R}\}$, the area-weighted
+root-mean-square value is
+%
+\begin{equation}
+  g_{\mathrm{rms},p}^{S}(\phi_b)
+  =\sqrt{
+  \frac{\displaystyle\int_{S_p(\phi_b)}g^2\,\mathrm{d}S}
+       {\displaystyle\int_{S_p(\phi_b)}\mathrm{d}S}
+  }.
+  \label{eq:surface_rms}
+\end{equation}
+%
+The displacement and velocity measures are consequently
+$d_{\mathrm{rms},p}^{S}=\langle d^2\rangle_{S,p}^{1/2}$,
+$v_{y,\mathrm{rms},p}^{S}=\langle v_y^2\rangle_{S,p}^{1/2}$ and
+$v_{n,\mathrm{rms},p}^{S}=\langle v_y^2\,n_y^2\rangle_{S,p}^{1/2}$, where $n_y$
+is the vertical component of the instantaneous deformed-surface normal. The
+normal-velocity measure is the most directly related to fluid displacement
+normal to the fin. In the discrete calculation, vertex values are averaged to
+each triangular face and weighted by that face's deformed area at the selected
+phase.
+
+The trailing-edge measure instead uses arc length along each curved edge
+$\Gamma_{\mathrm{TE},p}$. Defining
+%
+\begin{equation}
+  \ell_p=\int_{\Gamma_{\mathrm{TE},p}}\mathrm{d}s,
+  \qquad
+  \langle g\rangle_{s,p}
+  =\frac{1}{\ell_p}\int_{\Gamma_{\mathrm{TE},p}}g\,\mathrm{d}s,
+  \label{eq:trailing_edge_average}
+\end{equation}
+%
+the reported displacement and velocity are
+%
+\begin{equation}
+  d_{\mathrm{TE,rms},p}
+  =\sqrt{\frac{1}{\ell_p}\int_{\Gamma_{\mathrm{TE},p}}d^2\,\mathrm{d}s},
+  \qquad
+  v_{\mathrm{TE,rms},p}
+  =\sqrt{\frac{1}{\ell_p}\int_{\Gamma_{\mathrm{TE},p}}v_y^2\,\mathrm{d}s}.
+  \label{eq:trailing_edge_rms}
+\end{equation}
+%
+For sampled edge vertices $j$, these integrals use trapezoidal arc-length
+weights $w_j=(\Delta s_{j-1}+\Delta s_j)/2$, so that, for example,
+$d_{\mathrm{TE,rms},p}=\sqrt{\sum_j w_j\,d_j^2/\sum_j w_j}$. This weighting
+retains the contribution of the entire curved edge rather than privileging
+densely sampled portions of the mesh.
+
+\begin{figure}
+  \centering
+  \includegraphics[width=\textwidth]{figures/gait_TE_summary.pdf}
+  \caption{Arc-length-weighted trailing-edge kinematics for the four prescribed
+  gaits: (a) left-fin displacement
+  $d_{\mathrm{TE,rms},\mathrm{L}}/L$; (b) right-fin displacement
+  $d_{\mathrm{TE,rms},\mathrm{R}}/L$; (c) left-fin velocity
+  $v_{\mathrm{TE,rms},\mathrm{L}}~(L~\mathrm{s}^{-1})$; and (d) right-fin
+  velocity $v_{\mathrm{TE,rms},\mathrm{R}}~(L~\mathrm{s}^{-1})$. The RMS
+  quantities are evaluated along the extracted curved edge using
+  equation~\eqref{eq:trailing_edge_rms}. All curves use the base phase
+  $\phi_b$; the frequency-modified left fin therefore advances in phase across
+  one base period rather than closing at $\phi_b=1$.}
+  \label{fig:gait_te_summary}
+\end{figure}
+
+The right-fin curves in figure~\ref{fig:gait_te_summary}(b,d) collapse for all
+four cases because its prescribed motion is unchanged. The left-fin curves
+separate according to the imposed control. Amplitude modulation increases both
+$d_{\mathrm{TE,rms},\mathrm{L}}$ and
+$v_{\mathrm{TE,rms},\mathrm{L}}$ without changing their phase relative to the
+in-line gait. Phase modulation retains approximately the in-line range but
+translates the extrema by one-quarter cycle. Frequency modulation retains the
+displacement scale while changing its phase progression and increasing the
+velocity scale through the factor $f_L/f_b=1.2$. Its trailing-edge pattern does
+not repeat after one base cycle; the bilateral gait closes only after five base
+periods, corresponding to six periods of the modified fin.
+
+The complete surface displacement and velocity fields at
+$\phi_b=0,1/4,1/2$ and $3/4$ are provided in
+figures~\ref{fig:gait_displacement_maps} and~\ref{fig:gait_velocity_maps} in the
+appendix. They confirm that amplitude modulation primarily changes the
+magnitude of motion on the modified fin, phase modulation shifts its timing,
+and frequency modulation produces a progressively changing bilateral phase
+relationship. The RMS quantities remain non-negative and therefore identify
+the magnitude and timing of kinematic activity, not the sign of the resulting
+force. The latter additionally depends on local surface orientation and on the
+pressure and viscous response of the fluid.
+
+\subsection{Phase-resolved bilateral loading}
+\label{phase_resolved_loading}
+
+Cycle averages quantify the net contribution of a finbeat but do not identify
+the phases at which force and power are produced. The retained complete cycles
+are therefore interpolated onto a common base-phase coordinate,
+$\phi_b=(t/T)\bmod 1$, and averaged with equal weight at each
+phase. Figure~\ref{fig:phase_variation} compares the resulting right- and
+left-fin profiles. For the spanwise force only, the left-fin curve is displayed
+as $-F_{z,\mathrm{L}}$; bilateral overlap then denotes cancellation of equal and
+opposite physical forces.
+Using the same $\phi_b$ as figure~\ref{fig:gait_te_summary} permits direct
+comparison between the prescribed kinematic input and the hydrodynamic
+response.
+
+\begin{figure}
+  \centering
+  \includegraphics[width=\textwidth]{figures/phase_variation.pdf}
+  \caption{Fin-resolved phase variation of streamwise force (left column),
+  spanwise force (centre column) and mechanical input power (right column).
+  The rows are (a) in-line swimming, (b) amplitude modulation, (c) frequency
+  modulation and (d) phase modulation. Blue and green curves denote the right
+  and left fins, respectively. In the centre column the plotted left-fin
+  quantity is $-F_{z,\mathrm{L}}$, whereas the other columns show
+  $F_{x,\mathrm{L}}$ and $P_{\mathrm{in},\mathrm{L}}$ without a sign change.
+  Profiles are equal-cycle averages on the base phase
+  $\phi_b=(t/T)\bmod 1$ after omission of the initialization
+  cycle. The frequency-modified case is also conditioned on the base period;
+  because its left fin has a different frequency, these curves represent a
+  base-phase-conditioned average rather than a waveform that repeats every
+  base cycle.}
+  \label{fig:phase_variation}
+\end{figure}
+
+The in-line profiles in figure~\ref{fig:phase_variation}(a) overlap throughout
+the finbeat, confirming bilateral symmetry in all three quantities. The
+streamwise force reaches its main positive maximum before mid-cycle and becomes
+negative over part of the second half-cycle. Input power is concentrated around
+mid-cycle, while the sign-aligned spanwise fin loads peak slightly later. The
+large instantaneous $F_z$ produced by each fin therefore cancels at the body
+level even though both fins are hydrodynamically active.
+
+Amplitude modulation separates the two streamwise-force waveforms in both
+magnitude and phase. The right-fin $F_x$ peaks earlier and becomes negative over
+much of the second half-cycle, whereas the left fin produces a later, broader
+positive maximum. The larger left-fin power maximum is consistent with the
+increased trailing-edge displacement and velocity in
+figure~\ref{fig:gait_te_summary}(a,c). Its slight phase shift relative to the
+right-fin load occurs despite unchanged prescribed timing, indicating that the
+force response is not a linear rescaling of the gait. In the spanwise
+component, the unequal peak
+magnitudes and timings prevent the two opposing loads from cancelling, thereby
+producing the positive cycle averages in
+figure~\ref{fig:cycle_average_fz}.
+
+Frequency modulation produces the greatest bilateral disparity. The left-fin
+$F_x$ remains predominantly positive while the right-fin contribution becomes
+strongly negative over the latter half of the base cycle. The sign-aligned
+spanwise profiles differ over almost the entire phase interval, explaining the
+large $\langle F_z\rangle_T$. The power profiles are also markedly dissimilar,
+with a sharp right-fin maximum near mid-cycle and a broader left-fin response.
+Because the relative fin phase slips from one base cycle to the next, this
+base-period average combines different bilateral phase relationships, exactly
+as indicated by the non-closing left-fin trailing-edge curves in
+figure~\ref{fig:gait_te_summary}(a,c). The
+cycle-to-cycle evolution in figure~\ref{fig:cycle_average_pin} is therefore
+essential to its interpretation.
+
+As expected from the quarter-cycle shift in
+figure~\ref{fig:gait_te_summary}(a,c), phase modulation primarily displaces the
+timing of the two fin responses. The right-fin maxima in $F_x$ and
+$P_{\mathrm{in}}$ occur earlier than the corresponding left-fin maxima, and
+the spanwise loads alternate
+between reinforcing and opposing imbalance over the cycle. These alternating
+contributions explain why phase modulation can produce appreciable
+instantaneous loading while yielding a small, and eventually reversed,
+cycle-averaged maneuver force.
+
+\subsection{Yaw response} \label{yaw_response}
+
+The maneuver-aligned angular velocity is shown in
+figure~\ref{fig:yaw_rate_history}. With the present coordinate convention,
+$\omega_y$ is the yaw rate and its time integral gives the accumulated change
+in yaw angle,
+%
+\begin{equation}
+  \psi(t)-\psi_0=\int_0^t \omega_y(\tau)\,\mathrm{d}\tau.
+  \label{eq:yaw_rate_integral}
+\end{equation}
+%
+Consequently, the magnitude of an isolated peak measures the instantaneous
+turning rate, whereas the signed area beneath the curve determines the net
+reorientation. Alternating positive and negative peaks can therefore produce
+substantial angular motion while yielding only a small accumulated yaw.
+
+\begin{figure}
+  \centering
+  \includegraphics[width=0.82\textwidth]{figures/yaw.pdf}
+  \caption{Time history of the maneuver-aligned yaw rate $\omega_y$ for the
+  in-line, phase-, amplitude- and frequency-modified swimmers. Time is
+  normalized by the base undulation period $T$, and positive $\omega_y$
+  denotes rotation in the positive maneuver direction. The break in the
+  frequency-modified trace after $t/T=5$ marks samples that were temporarily
+  omitted because they are contaminated by known numerical artefacts; it is
+  not a physical discontinuity in the swimmer response.}
+  \label{fig:yaw_rate_history}
+\end{figure}
+
+The in-line case remains close to $\omega_y=0$, as expected for bilaterally
+symmetric actuation. Phase modulation produces a short positive response during
+the first cycle, followed by oscillations about zero and increasingly negative
+excursions. Its positive and negative contributions therefore partially cancel,
+consistent with the weak accumulated spanwise displacement in
+figure~\ref{fig:startup_kinematics}(a). Amplitude modulation produces a more
+persistent positive yaw rate during the early and intermediate portions of the
+record, although negative excursions appear during the later cycles. This
+response is consistent with sustained lateral translation combined with a
+cycle-dependent turning rate.
+
+Frequency modulation generates the largest instantaneous values of
+$\omega_y$, but also the largest cycle-to-cycle variation. Its high positive
+peaks indicate strong instantaneous turning authority, while the intervening
+reductions show that this authority is not delivered uniformly through the
+cycle. Together with the large and oscillatory $W$ in
+figure~\ref{fig:startup_kinematics}(c), the yaw-rate history identifies the
+frequency-modified response as the strongest of the retained records but also
+the least regular. Because the record is truncated and partially omitted after
+$t/T=5$, quantitative comparisons of accumulated yaw should use a common,
+artifact-free time interval rather than the terminal value of each curve.
+
+\subsection{Cycle-integrated momentum and energy budgets}
+\label{cycle_integrated_budgets}
+
+The cycle averages above describe mean loading, whereas the corresponding
+impulses and work quantify the net force, moment and energetic action accumulated
+over a cycle. For each retained cycle $n$, these quantities are defined as
+%
+\begin{equation}
+  \left(
+  J_{x,n},J_{\mathrm{man},n},K_{\mathrm{yaw},n},E_{\mathrm{in},n}
+  \right)
+  =\int_{nT}^{(n+1)T}
+  \left(F_x,F_{\mathrm{man}},M_{\mathrm{yaw}},P_{\mathrm{in}}\right)
+  \,\mathrm{d}t,
+  \label{eq:cycle_integrated_budgets}
+\end{equation}
+%
+where $F_{\mathrm{man}}=F_z$ in the present maneuver-aligned convention and
+$M_{\mathrm{yaw}}$ is signed so that a positive value promotes the intended yaw
+direction. Thus $J_x$ is the streamwise impulse, $J_{\mathrm{man}}$ is the
+maneuver-direction impulse, $K_{\mathrm{yaw}}$ is the yaw angular impulse and
+$E_{\mathrm{in}}$ is the mechanical energy input during that cycle.
+
+\begin{figure}
+  \centering
+  \includegraphics[width=\textwidth]{figures/impulse.pdf}
+  \caption{Cycle-integrated momentum and energy budgets over the common retained
+  interval: (a) streamwise impulse,
+  $J_x=\int_{nT}^{(n+1)T}F_x\,\mathrm{d}t$; (b) maneuver-direction impulse,
+  $J_{\mathrm{man}}=\int_{nT}^{(n+1)T}F_{\mathrm{man}}\,\mathrm{d}t$;
+  (c) maneuver-aligned yaw angular impulse,
+  $K_{\mathrm{yaw}}=\int_{nT}^{(n+1)T}M_{\mathrm{yaw}}\,\mathrm{d}t$; and
+  (d) mechanical input energy,
+  $E_{\mathrm{in}}=\int_{nT}^{(n+1)T}P_{\mathrm{in}}\,\mathrm{d}t$.
+  Each marker is plotted at $n+1/2$. The initialization cycle is omitted, and
+  only cycles common to all four retained records are compared.}
+  \label{fig:cycle_impulse_energy}
+\end{figure}
+
+The streamwise impulse in figure~\ref{fig:cycle_impulse_energy}(a) decreases for
+every case as the swimmer accelerates. The phase-modified case retains the
+largest positive $J_x$ over the common interval, but this does not translate
+into effective maneuvering. Amplitude modulation approaches a near-zero
+streamwise impulse, while frequency modulation becomes negative during the
+later retained cycles. The latter indicates that the frequency-modified gait is
+then losing forward momentum, consistent with both
+figures~\ref{fig:cycle_average_fx} and~\ref{fig:startup_kinematics}.
+
+The maneuver impulse provides a clearer separation of the gaits. The in-line
+value remains zero. Phase modulation changes from a small positive value to a
+negative impulse, amplitude modulation maintains a positive impulse with a
+gradual late decrease, and frequency modulation produces the largest positive
+$J_{\mathrm{man}}$. The yaw angular impulse, however, does not follow the same
+ordering. The amplitude-modified $K_{\mathrm{yaw}}$ increases monotonically over
+the common cycles, whereas the frequency-modified value changes sign before
+recovering. This difference shows that a large lateral force impulse does not
+necessarily yield a consistently directed yaw moment; the force distribution
+and its moment arm about the centre of mass are also essential.
+
+The energy budget in figure~\ref{fig:cycle_impulse_energy}(d) reinforces the
+cycle-averaged power trends. Phase modulation has the lowest $E_{\mathrm{in}}$
+but also poor maneuver authority. Amplitude modulation requires more energy
+than the in-line case while maintaining positive maneuver and yaw angular
+impulses. Frequency modulation gives the largest lateral impulse, but its energy
+input rises sharply in the final retained cycle while $J_x$ is negative and
+$K_{\mathrm{yaw}}$ remains strongly cycle dependent. Over this common interval,
+amplitude modulation therefore provides the more consistent conversion of
+additional input energy into a directed yaw response, whereas frequency
+modulation favours stronger lateral translation at the cost of streamwise
+performance and temporal regularity. This statement concerns the plotted
+startup cycles and does not imply a post-transient energetic optimum.
+
+\subsection{Wake topology} \label{wake_topo}
+
+We now examine the wake topology associated with in-line swimming and with the
+three classes of imposed kinematic asymmetry: frequency, phase and amplitude
+modification. The objective is to identify wake features that can account for
+the distinct translational and yaw responses described above. The wake is
+therefore interpreted together with the body kinematics and trajectory, since
+its hydrodynamic role is most clearly understood through the momentum imparted
+to the fluid and the resulting force and moment on the swimmer.
+
+The wake of the in-line swimmer is shown in
+figure~\ref{fig:wake_topology_inline} at four representative instants over one
+swimming cycle. It is characterised by a reverse K\'arm\'an-type arrangement of
+spanwise vortex structures downstream of the pectoral disc. The dominant
+coherent structures are released near the trailing edge and subsequently
+convected downstream, forming an alternating sequence of spanwise-oriented
+vortex tubes. These trailing-edge vortices (TEVs) constitute the principal wake
+signature of thrust production in the present swimmer. Tip vortices (TVs) are
+also shed from the distal fin margins, with vorticity oriented primarily in the
+streamwise direction. They connect the near-body flow to the downstream wake
+and contribute to its three-dimensional organisation.
+
+\begin{figure}
+  \centering
+  \includegraphics[width=\textwidth]{figures/wake_topology_inline.pdf}
+  \caption{Wake topology of the symmetric in-line swimmer over one undulation
+  cycle, visualised using iso-surfaces of the $Q$-criterion coloured by the
+  spanwise vorticity. Snapshots are shown at (a) $t/T=11$, (b) $t/T=11.25$,
+  (c) $t/T=11.5$ and (d) $t/T=11.75$. The wake is dominated by
+  trailing-edge vortices (TEVs), which are shed from the pectoral disc as
+  spanwise-oriented vortex tubes of alternating sign, forming a reverse
+  K\'arm\'an-like wake. Tip vortices shed from the distal fin margins contribute
+  to the three-dimensional wake organisation.}
+  \label{fig:wake_topology_inline}
+\end{figure}
+
+The tip vortices are more clearly identified in
+figure~\ref{fig:wake_topology_tv}, where the vortical structures are coloured by
+relative helicity,
+%
+\begin{equation}
+  h_r=\frac{\boldsymbol{u}\cdot\boldsymbol{\omega}}
+  {|\boldsymbol{u}|\,|\boldsymbol{\omega}|},
+  \label{eq:relative_helicity}
+\end{equation}
+%
+where $\boldsymbol{u}$ is the local velocity and $\boldsymbol{\omega}$ is the
+vorticity. Values of $h_r$ close to $\pm1$ indicate strong alignment or
+anti-alignment between velocity and vorticity and therefore highlight the
+helical character of the streamwise vortex cores. The tip vortices on the two
+sides exhibit opposite chirality because their streamwise vorticity has
+opposite signs. This provides a useful criterion for identifying their role in
+wake organisation, force production and maneuvering.
+
+\begin{figure}
+  \centering
+  \includegraphics[width=\textwidth]{figures/helicity.png}
+  \caption{Tip-vortex structure of the symmetric in-line swimmer, visualised
+  using iso-surfaces of the $Q$-criterion coloured by relative helicity,
+  $h_r=(\boldsymbol{u}\cdot\boldsymbol{\omega})/
+  (|\boldsymbol{u}|\,|\boldsymbol{\omega}|)$. Relative helicity highlights the
+  streamwise-aligned, corkscrew-like tip vortices shed from the distal pectoral-
+  fin margins. Opposite signs of $h_r$ on the two sides indicate the opposite
+  chirality of the left and right tip vortices.}
+  \label{fig:wake_topology_tv}
+\end{figure}
+
+A comparatively weak leading-edge vortex (LEV) forms in the in-line case and
+separates rapidly from the body rather than remaining attached over a
+substantial fraction of the finbeat. Thus, unlike the fast-swimming case of
+\citet{bottomiiHydrodynamicsSwimmingStingrays2016}, in which an LEV contributes
+to a low-pressure region and enhanced thrust, the present baseline appears to
+be governed predominantly by trailing-edge vortex production and downstream
+wake reorganisation. The principal propulsive mechanism is therefore associated
+with the coupled TEV--TV wake rather than with persistent leading-edge suction.
+
+The asymmetric wakes can be interpreted using the kinematic response in
+figures~\ref{fig:startup_kinematics} and~\ref{fig:yaw_rate_history}, together
+with the fin-resolved loading in figures~\ref{fig:cycle_average_fz}
+and~\ref{fig:phase_variation}. In the frequency-modified case, one pectoral fin
+sheds structures at a higher temporal rate than the other, changing the vortex
+spacing and momentum flux on the modified side. This temporal mismatch is
+consistent with the large positive $W$, the high instantaneous yaw-rate peaks
+and the strong separation of the two finwise $F_z$ profiles. It also provides a
+plausible origin for the pronounced cycle-scale variability: the bilateral
+loads are not only unequal but evolve on different time scales. The resulting
+wake produces the largest $J_{\mathrm{man}}$, but not a consistently signed
+$K_{\mathrm{yaw}}$.
+
+Phase modulation produces a qualitatively different response. The primary
+change is a loss of bilateral phase coordination rather than a persistent
+increase in the strength or release rate of structures on one side. The wake
+generated by the two fins is therefore less effective at maintaining a
+consistently directed momentum imbalance. The phase-shifted fin loads, reversal
+of $\langle F_z\rangle_T$, reversal of $W$ and change in sign of $\omega_y$
+provide mutually consistent evidence of this cancellation, explaining the
+modest net displacement despite a measurable instantaneous response.
+
+Amplitude modulation retains a common actuation frequency on the two fins but
+changes the strength of the structures generated by the modified side,
+particularly near the tip and trailing edge. The resulting asymmetry biases the
+momentum transferred to the fluid without introducing the bilateral frequency
+mismatch of the frequency-modified gait. This interpretation is consistent with
+the predominantly positive $W$, the sustained positive $J_{\mathrm{man}}$ and
+the increasing positive $K_{\mathrm{yaw}}$ over the common cycles. The later
+negative excursions in $\omega_y$ nevertheless show that the maneuver is not
+steady over the complete startup interval.
+
+\begin{figure}
+  \centering
+  \includegraphics[width=\textwidth]{figures/wake.png}
+  \caption{Effect of startup kinematic asymmetry on wake topology. Wake
+  structures are visualised using iso-surfaces of the $Q$-criterion coloured by
+  spanwise vorticity. The in-line case produces an approximately symmetric
+  reverse K\'arm\'an-type wake. Frequency and amplitude modulation establish
+  bilateral differences in vortex release rate and strength, respectively,
+  while phase modulation changes the temporal coordination of the structures
+  shed by the two fins.}
+  \label{fig:wake}
+\end{figure}
+
+These observations identify two distinct routes to a maneuvering response.
+Frequency modification alters the time scale of momentum transfer and produces
+the largest instantaneous kinematic response and lateral impulse, but with
+substantial temporal variability, a late increase in energy input and a loss of
+streamwise impulse. Amplitude modification alters the strength of the
+momentum-carrying structures and produces a smaller but more regular sustained
+bias, together with a consistently positive yaw angular impulse over the common
+cycles. Phase modification chiefly alters bilateral coordination, leading to
+partial cancellation and eventual reversal in both translation and yaw. The
+present startup data therefore distinguish strong lateral-force production from
+controlled reorientation: frequency modulation maximises the former, whereas
+amplitude modulation gives the more consistent combined force, yaw and energy
+response over the retained comparison interval.

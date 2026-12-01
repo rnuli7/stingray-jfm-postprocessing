@@ -1,0 +1,118 @@
+{
+  "case_root": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-data/raw/startup_asymmetry_study",
+  "cases": {
+    "inline": {
+      "kinematics": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-data/raw/startup_asymmetry_study/startup_inline/KINEMATICS.TXT",
+      "rows": 4984,
+      "duplicate_times_removed": 0,
+      "first_time": 0.005,
+      "last_time": 2.768754249,
+      "off_axis_omega_max": 0.004221076221,
+      "cadence_check": {
+        "force_times_match_kinematics": true,
+        "force_iterations_consecutive": true,
+        "record_spacing_is_per_iteration": true,
+        "extra_force_records": 1
+      },
+      "rigid_pose": "unavailable",
+      "grid": "unavailable",
+      "baseline_record_dt": 0.0005833439999998191,
+      "collapse_event_count": 0
+    },
+    "amp": {
+      "kinematics": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-data/raw/startup_asymmetry_study/startup_amp/KINEMATICS.TXT",
+      "rows": 5914,
+      "duplicate_times_removed": 0,
+      "first_time": 0.005,
+      "last_time": 2.76256079,
+      "off_axis_omega_max": 0.1341961624,
+      "cadence_check": {
+        "force_times_match_kinematics": true,
+        "force_iterations_consecutive": true,
+        "record_spacing_is_per_iteration": true,
+        "extra_force_records": 1
+      },
+      "rigid_pose": "unavailable",
+      "grid": "unavailable",
+      "baseline_record_dt": 0.0004946355000000624,
+      "collapse_event_count": 0
+    },
+    "phase": {
+      "kinematics": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-data/raw/startup_asymmetry_study/startup_phase/KINEMATICS.TXT",
+      "rows": 5331,
+      "duplicate_times_removed": 0,
+      "first_time": 0.005,
+      "last_time": 2.828669944,
+      "off_axis_omega_max": 0.5430697606,
+      "cadence_check": {
+        "force_times_match_kinematics": true,
+        "force_iterations_consecutive": true,
+        "record_spacing_is_per_iteration": true,
+        "extra_force_records": 1
+      },
+      "rigid_pose": "unavailable",
+      "grid": "unavailable",
+      "baseline_record_dt": 0.0005716959999999549,
+      "collapse_event_count": 0
+    },
+    "freq_v2": {
+      "kinematics": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-data/raw/startup_asymmetry_study/freq_v2/KINEMATICS.TXT",
+      "rows": 6960,
+      "duplicate_times_removed": 0,
+      "first_time": 0.005,
+      "last_time": 2.006521895,
+      "off_axis_omega_max": 0.5373523863,
+      "cadence_check": {
+        "force_times_match_kinematics": true,
+        "force_iterations_consecutive": true,
+        "record_spacing_is_per_iteration": true,
+        "extra_force_records": 0
+      },
+      "rigid_pose": "unavailable",
+      "grid": "unavailable",
+      "baseline_record_dt": 0.0004907259999999969,
+      "collapse_event_count": 6
+    },
+    "freq_original": {
+      "kinematics": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-data/raw/startup_asymmetry_study/startup_freq/KINEMATICS.TXT",
+      "rows": 11319,
+      "duplicate_times_removed": 0,
+      "first_time": 0.005,
+      "last_time": 2.363067615,
+      "off_axis_omega_max": 0.5375780978,
+      "cadence_check": {
+        "force_times_match_kinematics": true,
+        "force_iterations_consecutive": true,
+        "record_spacing_is_per_iteration": true,
+        "extra_force_records": 1
+      },
+      "rigid_pose": "unavailable",
+      "grid": "unavailable",
+      "baseline_record_dt": 0.000488125200000078,
+      "collapse_event_count": 7
+    }
+  },
+  "base_frequency": 2.385,
+  "frequency_ratio": 1.2,
+  "reported_visual_onset": 1.4,
+  "baseline_window": [
+    0.8,
+    1.3
+  ],
+  "sample_step": 0.001,
+  "smooth_duration": 0.021,
+  "collapse_ratio": 0.35,
+  "minimum_event_duration": 0.005,
+  "merge_gap": 0.012,
+  "frame_time_scale": 0.01,
+  "spanwise_boundary_condition": "free-slip (confirmed by user)",
+  "limitations": [
+    "No filtering or approval-window clipping; diagnostics include suspect data.",
+    "Record spacing is a time-step proxy, not an independent flow-onset measurement.",
+    "Centered smoothing blurs event times by approximately half its window.",
+    "Integrated OMGy is not a full 3D heading when pitch/roll occur.",
+    "COM distance is not the deformed surface-to-wall clearance.",
+    "Scalar matches cannot establish causality or match full multivariate states.",
+    "No comparison of pressure/Q magnitudes from legacy yaw-only sparse ROIs."
+  ]
+}

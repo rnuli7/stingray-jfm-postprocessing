@@ -1,0 +1,63 @@
+% Insert this file after the manuscript's \appendix command.
+\section{Surface-resolved prescribed gait kinematics}
+\label{app:gait_surface_maps}
+
+The compact trailing-edge measures in
+figure~\ref{fig:gait_te_summary} retain the phase and magnitude of the prescribed
+edge motion but suppress its spatial structure.
+Figures~\ref{fig:gait_displacement_maps} and~\ref{fig:gait_velocity_maps} therefore
+show the settled displacement and vertical-velocity fields obtained by
+evaluating equations~\eqref{eq:gait_displacement}
+and~\eqref{eq:gait_velocity} over the complete surface mesh. These maps also
+document the spatial fields used in the area-weighted reductions of
+equation~\eqref{eq:surface_rms}.
+
+\begin{figure}
+  \centering
+  \includegraphics[width=\textwidth,height=0.88\textheight,keepaspectratio]
+  {figures/gait_displacement_map.pdf}
+  \caption{Settled vertical-displacement field $d(x,z,\phi_b)/L$ over the
+  complete stingray surface. The rows are (a) in-line swimming, (b) amplitude
+  modulation, (c) frequency modulation and (d) phase modulation. Columns show
+  $\phi_b=0$, $1/4$, $1/2$ and $3/4$, respectively. Positive and negative
+  displacement are shown in red and blue. Each row uses the symmetric colour
+  limits shown by its adjacent colour bar; quantitative comparisons between
+  cases should therefore use the colour-bar values rather than colour intensity
+  alone. The left fin occupies $z_{\mathrm{rel}}\geq0$ and the right fin
+  $z_{\mathrm{rel}}<0$.}
+  \label{fig:gait_displacement_maps}
+\end{figure}
+
+The in-line field retains bilateral mirror symmetry at each phase. Amplitude
+modulation preserves the base timing but increases the displacement magnitude
+over the modified left fin, particularly in the distal region where $A(x,z)$
+is largest. Frequency modulation retains a comparable displacement scale but
+changes the relative left--right pattern from one base phase to the next. Phase
+modulation produces the clearest temporal offset: corresponding spatial
+features on the left fin are displaced by approximately one-quarter cycle from
+the base right-fin pattern.
+
+\begin{figure}
+  \centering
+  \includegraphics[width=\textwidth,height=0.88\textheight,keepaspectratio]
+  {figures/gait_velocity_map.pdf}
+  \caption{Settled prescribed vertical velocity
+  $v_y(x,z,\phi_b)~(L~\mathrm{s}^{-1})$ over the complete stingray surface.
+  The rows are (a) in-line swimming, (b) amplitude modulation, (c) frequency
+  modulation and (d) phase modulation. Columns show $\phi_b=0$, $1/4$, $1/2$
+  and $3/4$, respectively. Positive and negative vertical velocities are shown
+  in red and blue. Each row uses the symmetric limits on its adjacent colour
+  bar. These fields show vertical velocity; the loading-relevant normal
+  velocity used in the whole-fin reduction is $v_n=v_y\,n_y$.}
+  \label{fig:gait_velocity_maps}
+\end{figure}
+
+The velocity fields accentuate the differences among the three controls.
+Amplitude modulation raises the velocity magnitude on the left fin in direct
+proportion to its displacement multiplier. Frequency modulation also increases
+the left-fin velocity scale because the oscillatory term in
+equation~\eqref{eq:gait_velocity} is proportional to $f$, while simultaneously
+introducing phase slip relative to the right fin. Phase modulation leaves the
+velocity range close to that of the base gait but shifts the spatial pattern in
+phase. These distinctions provide the kinematic origin of the finwise force and
+power separation discussed in Section~\ref{phase_resolved_loading}.
