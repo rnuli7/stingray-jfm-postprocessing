@@ -1,0 +1,15 @@
+case_id,match_type,flow_validity,h5_match_status,selection_count
+startup_amp,gait_matched,clean,predicted_from_cadence,4
+startup_amp,phase_matched,clean,predicted_from_cadence,4
+startup_amp,response_matched,clean,predicted_from_cadence,7
+startup_freq,beat_matched,clean,predicted_from_cadence,2
+startup_freq,beat_matched,exclude,predicted_from_cadence,2
+startup_freq,gait_matched,clean,predicted_from_cadence,4
+startup_freq,phase_matched,clean,predicted_from_cadence,4
+startup_freq,response_matched,clean,predicted_from_cadence,7
+startup_inline,gait_matched,clean,predicted_from_cadence,4
+startup_inline,phase_matched,clean,predicted_from_cadence,4
+startup_inline,response_matched,clean,predicted_from_cadence,7
+startup_phase,gait_matched,clean,predicted_from_cadence,4
+startup_phase,phase_matched,clean,predicted_from_cadence,4
+startup_phase,response_matched,clean,predicted_from_cadence,7

@@ -1,0 +1,28 @@
+{
+  "study_id": "startup_asymmetry_study",
+  "representative_cycle": 2,
+  "base_period": 0.4192872117400419,
+  "frame_time_scale": 0.01,
+  "h5_data_dirs": {
+    "startup_inline": "/p/work/rnuli95/power_fix/inline/DATA",
+    "startup_phase": "/p/work/rnuli95/power_fix/phase/DATA",
+    "startup_amp": "/p/work/rnuli95/power_fix/amp/DATA",
+    "freq_v2": "/p/work/rnuli95/power_fix/freq_v2/DATA"
+  },
+  "selection_count": 64,
+  "physics_ready_selection_count": 63,
+  "withheld_selection_count": 1,
+  "flow_validity_counts": {
+    "clean": 63,
+    "exclude": 1
+  },
+  "case_ids": [
+    "startup_inline",
+    "startup_phase",
+    "startup_amp",
+    "freq_v2"
+  ],
+  "temporary_signal_filter_applied": false,
+  "approved_case_windows_applied": true,
+  "flow_field_validity_gate_applied": true
+}

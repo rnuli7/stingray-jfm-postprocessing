@@ -1,0 +1,28 @@
+{
+  "study_id": "startup_asymmetry_study",
+  "representative_cycle": 2,
+  "base_period": 0.4192872117400419,
+  "frame_time_scale": 0.01,
+  "h5_data_dirs": {
+    "startup_inline": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-data/raw/startup_asymmetry_study/startup_inline/h5",
+    "startup_phase": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-data/raw/startup_asymmetry_study/startup_phase/h5",
+    "startup_amp": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-data/raw/startup_asymmetry_study/startup_amp/h5",
+    "startup_freq": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-data/raw/startup_asymmetry_study/startup_freq/h5"
+  },
+  "selection_count": 64,
+  "physics_ready_selection_count": 62,
+  "withheld_selection_count": 2,
+  "flow_validity_counts": {
+    "clean": 62,
+    "exclude": 2
+  },
+  "case_ids": [
+    "startup_inline",
+    "startup_phase",
+    "startup_amp",
+    "startup_freq"
+  ],
+  "temporary_signal_filter_applied": false,
+  "approved_case_windows_applied": true,
+  "flow_field_validity_gate_applied": true
+}
