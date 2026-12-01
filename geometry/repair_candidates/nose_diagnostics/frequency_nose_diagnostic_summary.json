@@ -1,0 +1,173 @@
+{
+  "geometry": "/Users/rnuli95/Downloads/meeting_2026_11_02/Lauder/geometry_issue/geom/fish_edgeflip_v1.UCD",
+  "time_window": [
+    1.2,
+    2.02
+  ],
+  "nose_fraction_of_length": 0.12,
+  "nose_vertex_count": 466,
+  "nose_face_count": 929,
+  "nose_edge_count": 1398,
+  "blend_half_width": 0.024949272863636365,
+  "maximum_velocity_consistency_absolute_error": 9.568007497406938e-11,
+  "maximum_velocity_consistency_relative_error": 2.985923846161301e-10,
+  "mode_extrema": {
+    "0": {
+      "maximum_nose_velocity_gradient": 2.597450973025027,
+      "time_of_maximum_nose_velocity_gradient": 1.403,
+      "minimum_nose_face_quality": 0.03641451823417581,
+      "time_of_minimum_nose_face_quality": 1.677,
+      "minimum_nose_face_area_ratio": 0.8838636834842695
+    },
+    "1": {
+      "maximum_nose_velocity_gradient": 12.813219937588206,
+      "time_of_maximum_nose_velocity_gradient": 1.609,
+      "minimum_nose_face_quality": 0.009548303730232468,
+      "time_of_minimum_nose_face_quality": 1.879,
+      "minimum_nose_face_area_ratio": 0.05963389584549362
+    },
+    "2": {
+      "maximum_nose_velocity_gradient": 3.0086676491761115,
+      "time_of_maximum_nose_velocity_gradient": 1.626,
+      "minimum_nose_face_quality": 0.03564680000708119,
+      "time_of_minimum_nose_face_quality": 1.677,
+      "minimum_nose_face_area_ratio": 0.743733945039511
+    },
+    "4": {
+      "maximum_nose_velocity_gradient": 19.53413562068758,
+      "time_of_maximum_nose_velocity_gradient": 1.222,
+      "minimum_nose_face_quality": 0.009591124054609176,
+      "time_of_minimum_nose_face_quality": 1.4609999999999999,
+      "minimum_nose_face_area_ratio": 0.05999605380725022
+    }
+  },
+  "blend_extrema": {
+    "0.05": {
+      "maximum_nose_velocity_gradient": 19.53413562068758,
+      "time_of_maximum_nose_velocity_gradient": 1.222
+    },
+    "0.1": {
+      "maximum_nose_velocity_gradient": 10.218213842763802,
+      "time_of_maximum_nose_velocity_gradient": 1.224
+    },
+    "0.15": {
+      "maximum_nose_velocity_gradient": 6.7861062028802746,
+      "time_of_maximum_nose_velocity_gradient": 1.222
+    },
+    "0.25": {
+      "maximum_nose_velocity_gradient": 3.7450524558027367,
+      "time_of_maximum_nose_velocity_gradient": 1.2349999999999999
+    }
+  },
+  "critical_locations": [
+    {
+      "time": 1.41,
+      "t_over_T": 3.3628499999999995,
+      "minimum_quality_face_id": 3518,
+      "minimum_face_quality": 0.03651119203480293,
+      "minimum_face_area": 9.226953471711918e-06,
+      "minimum_face_x_b_over_L": 0.10115608180965212,
+      "minimum_face_z_over_L": 0.23517004529179078,
+      "maximum_gradient_edge_vertex_1": 927,
+      "maximum_gradient_edge_vertex_2": 1537,
+      "maximum_edge_velocity_gradient": 17.243120838770412,
+      "maximum_gradient_x_b_over_L": 0.0008989585042044897,
+      "maximum_gradient_z_over_L": -0.017405186028060952,
+      "maximum_gradient_edge_dx_over_L": -0.0005898157018309251,
+      "maximum_gradient_edge_dz_over_L": 0.0035664448188416054,
+      "maximum_gradient_edge_angle_from_streamwise_deg": 80.6094668558764
+    },
+    {
+      "time": 1.46,
+      "t_over_T": 3.4820999999999995,
+      "minimum_quality_face_id": 1601,
+      "minimum_face_quality": 0.009714407547941678,
+      "minimum_face_area": 4.84541035201763e-07,
+      "minimum_face_x_b_over_L": 0.0015406984327729259,
+      "minimum_face_z_over_L": -0.023190514079324705,
+      "maximum_gradient_edge_vertex_1": 927,
+      "maximum_gradient_edge_vertex_2": 1537,
+      "maximum_edge_velocity_gradient": 11.430755574288785,
+      "maximum_gradient_x_b_over_L": 0.0008989585042044897,
+      "maximum_gradient_z_over_L": -0.017405186028060952,
+      "maximum_gradient_edge_dx_over_L": -0.0005898157018309251,
+      "maximum_gradient_edge_dz_over_L": 0.0035664448188416054,
+      "maximum_gradient_edge_angle_from_streamwise_deg": 80.6094668558764
+    },
+    {
+      "time": 1.64,
+      "t_over_T": 3.9113999999999995,
+      "minimum_quality_face_id": 5706,
+      "minimum_face_quality": 0.03694627263976136,
+      "minimum_face_area": 1.4401460237335947e-06,
+      "minimum_face_x_b_over_L": 0.001342415872559799,
+      "minimum_face_z_over_L": -0.021087219217621064,
+      "maximum_gradient_edge_vertex_1": 1543,
+      "maximum_gradient_edge_vertex_2": 1545,
+      "maximum_edge_velocity_gradient": 10.227222875679818,
+      "maximum_gradient_x_b_over_L": 0.005891491901348991,
+      "maximum_gradient_z_over_L": -0.016735734227785622,
+      "maximum_gradient_edge_dx_over_L": -0.002807996328002019,
+      "maximum_gradient_edge_dz_over_L": -0.004945813801756487,
+      "maximum_gradient_edge_angle_from_streamwise_deg": 60.41416371365609
+    },
+    {
+      "time": 1.82,
+      "t_over_T": 4.3407,
+      "minimum_quality_face_id": 3518,
+      "minimum_face_quality": 0.03910489358352716,
+      "minimum_face_area": 9.834048169011056e-06,
+      "minimum_face_x_b_over_L": 0.10115608180965212,
+      "minimum_face_z_over_L": 0.23517004529179078,
+      "maximum_gradient_edge_vertex_1": 1543,
+      "maximum_gradient_edge_vertex_2": 1545,
+      "maximum_edge_velocity_gradient": 7.469719910458825,
+      "maximum_gradient_x_b_over_L": 0.005891491901348991,
+      "maximum_gradient_z_over_L": -0.016735734227785622,
+      "maximum_gradient_edge_dx_over_L": -0.002807996328002019,
+      "maximum_gradient_edge_dz_over_L": -0.004945813801756487,
+      "maximum_gradient_edge_angle_from_streamwise_deg": 60.41416371365609
+    },
+    {
+      "time": 1.88,
+      "t_over_T": 4.4838,
+      "minimum_quality_face_id": 3502,
+      "minimum_face_quality": 0.03984359651464631,
+      "minimum_face_area": 9.747279082116105e-06,
+      "minimum_face_x_b_over_L": 0.11095613827125446,
+      "minimum_face_z_over_L": 0.24995604565447893,
+      "maximum_gradient_edge_vertex_1": 3420,
+      "maximum_gradient_edge_vertex_2": 3431,
+      "maximum_edge_velocity_gradient": 2.8130927021309637,
+      "maximum_gradient_x_b_over_L": 0.008622164034985318,
+      "maximum_gradient_z_over_L": 0.03315781208756001,
+      "maximum_gradient_edge_dx_over_L": -0.007200538456536318,
+      "maximum_gradient_edge_dz_over_L": -0.0011034602002760938,
+      "maximum_gradient_edge_angle_from_streamwise_deg": 8.712618422478032
+    },
+    {
+      "time": 1.96,
+      "t_over_T": 4.6746,
+      "minimum_quality_face_id": 3502,
+      "minimum_face_quality": 0.0381529170412352,
+      "minimum_face_area": 9.319180191229005e-06,
+      "minimum_face_x_b_over_L": 0.11095613827125446,
+      "minimum_face_z_over_L": 0.24995604565447893,
+      "maximum_gradient_edge_vertex_1": 1543,
+      "maximum_gradient_edge_vertex_2": 1545,
+      "maximum_edge_velocity_gradient": 4.407544707022321,
+      "maximum_gradient_x_b_over_L": 0.005891491901348991,
+      "maximum_gradient_z_over_L": -0.016735734227785622,
+      "maximum_gradient_edge_dx_over_L": -0.002807996328002019,
+      "maximum_gradient_edge_dz_over_L": -0.004945813801756487,
+      "maximum_gradient_edge_angle_from_streamwise_deg": 60.41416371365609
+    }
+  ],
+  "solver_timestep": {
+    "global_minimum": 3.536800000003559e-05,
+    "global_minimum_time": 1.972093951,
+    "first_event_minimum": 3.704300000006988e-05,
+    "first_event_minimum_time": 1.414687327,
+    "median_before_first_event": 0.0004658994999999777
+  }
+}

@@ -1,0 +1,245 @@
+{
+  "original": "/Users/rnuli95/Downloads/meeting_2026_08_26/fish.UCD",
+  "candidate": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/geometry/repair_candidates/fish_edgeflip_v2.UCD",
+  "gait": {
+    "swim_mode": 4,
+    "startup_ramp_active": true,
+    "base_frequency_hz": 2.385,
+    "modified_fin_frequency_hz": 2.862,
+    "frequency_ratio": 1.2000000000000002,
+    "base_cycles": 5.0,
+    "samples": 1001
+  },
+  "repair_set": "anterior-plus-face933",
+  "changed_face_ids": [
+    933,
+    1447,
+    1910,
+    2177,
+    3448,
+    5572,
+    6126,
+    7207
+  ],
+  "one_ring_face_count": 61,
+  "original_global_minimum_quality": 0.0008421440910536863,
+  "original_global_minimum_quality_face": 5572,
+  "candidate_global_minimum_quality": 0.0027293552001355762,
+  "candidate_global_minimum_quality_face": 1204,
+  "candidate_global_minimum_quality_t_over_T": 4.7,
+  "unchanged_face_minimum_quality_max_difference": 0.0,
+  "candidate_one_ring_minimum_consecutive_normal_dot": 0.9257810788889242,
+  "maximum_relative_volume_difference": 1.6144599777696706e-06,
+  "maximum_centroid_difference_over_L": 5.620972931978649e-07,
+  "pair_summaries": [
+    {
+      "face_pair": [
+        5572,
+        1447
+      ],
+      "original_minimum_quality": 0.0008421440910536863,
+      "candidate_minimum_quality": 0.28294738149608384,
+      "candidate_minimum_quality_critical_window": 0.28294738149608384,
+      "candidate_minimum_area": 0.00011301691029570594,
+      "original_minimum_pair_normal_dot": -0.3810834338670032,
+      "original_minimum_pair_normal_dot_t_over_T": 0.17,
+      "candidate_minimum_pair_normal_dot": 0.9984200340558094,
+      "candidate_minimum_pair_normal_dot_t_over_T": 0.64
+    },
+    {
+      "face_pair": [
+        3448,
+        7207
+      ],
+      "original_minimum_quality": 0.005346994221016387,
+      "candidate_minimum_quality": 0.022838642268931116,
+      "candidate_minimum_quality_critical_window": 0.02283988779163107,
+      "candidate_minimum_area": 6.665980526503171e-06,
+      "original_minimum_pair_normal_dot": 0.5324662842690947,
+      "original_minimum_pair_normal_dot_t_over_T": 3.535,
+      "candidate_minimum_pair_normal_dot": 0.9650118913611805,
+      "candidate_minimum_pair_normal_dot_t_over_T": 1.3800000000000001
+    },
+    {
+      "face_pair": [
+        6126,
+        2177
+      ],
+      "original_minimum_quality": 0.012594975150276855,
+      "candidate_minimum_quality": 0.43114686673172514,
+      "candidate_minimum_quality_critical_window": 0.43114810840740164,
+      "candidate_minimum_area": 0.0001258026312400943,
+      "original_minimum_pair_normal_dot": 0.6146155445936718,
+      "original_minimum_pair_normal_dot_t_over_T": 3.1,
+      "candidate_minimum_pair_normal_dot": 0.9984931269718446,
+      "candidate_minimum_pair_normal_dot_t_over_T": 0.19
+    },
+    {
+      "face_pair": [
+        933,
+        1910
+      ],
+      "original_minimum_quality": 0.002926313171491486,
+      "candidate_minimum_quality": 0.07202708281002143,
+      "candidate_minimum_quality_critical_window": 0.07455193718128557,
+      "candidate_minimum_area": 6.026208088823341e-06,
+      "original_minimum_pair_normal_dot": -0.9937428645002467,
+      "original_minimum_pair_normal_dot_t_over_T": 4.66,
+      "candidate_minimum_pair_normal_dot": -0.6652031447176228,
+      "candidate_minimum_pair_normal_dot_t_over_T": 1.8900000000000001
+    }
+  ],
+  "candidate_worst_faces": [
+    {
+      "face_id": 1204,
+      "changed_face": false,
+      "one_ring_face": false,
+      "minimum_quality": 0.0027293552001355762,
+      "minimum_quality_t_over_T": 4.7,
+      "minimum_consecutive_normal_dot": 0.9784599543203549,
+      "relative_centroid": [
+        0.4550124206060606,
+        -0.030001618484848485,
+        -0.3709439548484848
+      ]
+    },
+    {
+      "face_id": 7902,
+      "changed_face": false,
+      "one_ring_face": false,
+      "minimum_quality": 0.0030926323527925162,
+      "minimum_quality_t_over_T": 2.04,
+      "minimum_consecutive_normal_dot": 0.8104869376197927,
+      "relative_centroid": [
+        0.7570996751515152,
+        -0.0012590678787878784,
+        0.007585704242424243
+      ]
+    },
+    {
+      "face_id": 1247,
+      "changed_face": false,
+      "one_ring_face": false,
+      "minimum_quality": 0.003997543864058975,
+      "minimum_quality_t_over_T": 0.81,
+      "minimum_consecutive_normal_dot": 0.9864513001389273,
+      "relative_centroid": [
+        0.5101423333333335,
+        -0.034871622727272726,
+        -0.33121428515151513
+      ]
+    },
+    {
+      "face_id": 4317,
+      "changed_face": false,
+      "one_ring_face": false,
+      "minimum_quality": 0.005442599492407882,
+      "minimum_quality_t_over_T": 2.4,
+      "minimum_consecutive_normal_dot": 0.9999931618154932,
+      "relative_centroid": [
+        0.7350821672727273,
+        -0.039994282424242425,
+        0.014749897575757577
+      ]
+    },
+    {
+      "face_id": 7351,
+      "changed_face": false,
+      "one_ring_face": false,
+      "minimum_quality": 0.005545002802325725,
+      "minimum_quality_t_over_T": 2.24,
+      "minimum_consecutive_normal_dot": 0.9969440724408214,
+      "relative_centroid": [
+        -0.23708852939393935,
+        0.02142331575757576,
+        0.023636459393939394
+      ]
+    },
+    {
+      "face_id": 7574,
+      "changed_face": false,
+      "one_ring_face": false,
+      "minimum_quality": 0.005656442166630081,
+      "minimum_quality_t_over_T": 0.22,
+      "minimum_consecutive_normal_dot": 0.9940066908750149,
+      "relative_centroid": [
+        0.00454640363636367,
+        -0.0002561390909090906,
+        0.10313971121212122
+      ]
+    },
+    {
+      "face_id": 3115,
+      "changed_face": false,
+      "one_ring_face": false,
+      "minimum_quality": 0.007092583950102551,
+      "minimum_quality_t_over_T": 3.46,
+      "minimum_consecutive_normal_dot": 0.9888518317105632,
+      "relative_centroid": [
+        0.2774891848484849,
+        -0.014192586666666665,
+        0.46994358878787873
+      ]
+    },
+    {
+      "face_id": 3180,
+      "changed_face": false,
+      "one_ring_face": false,
+      "minimum_quality": 0.00724433776499183,
+      "minimum_quality_t_over_T": 2.215,
+      "minimum_consecutive_normal_dot": 0.9920689003673144,
+      "relative_centroid": [
+        0.3976466287878788,
+        -0.023508775757575758,
+        0.41007256696969696
+      ]
+    },
+    {
+      "face_id": 1173,
+      "changed_face": false,
+      "one_ring_face": false,
+      "minimum_quality": 0.009193387076281673,
+      "minimum_quality_t_over_T": 0.11,
+      "minimum_consecutive_normal_dot": 0.9992496796466126,
+      "relative_centroid": [
+        0.44550090090909095,
+        -0.028401944545454545,
+        -0.3777588166666666
+      ]
+    },
+    {
+      "face_id": 1601,
+      "changed_face": false,
+      "one_ring_face": false,
+      "minimum_quality": 0.009475348637659232,
+      "minimum_quality_t_over_T": 1.92,
+      "minimum_consecutive_normal_dot": 0.7053934425906443,
+      "relative_centroid": [
+        -0.23712077636363635,
+        0.021621638181818184,
+        -0.023139497878787874
+      ]
+    }
+  ],
+  "preexisting_unchanged_normal_reversals": [],
+  "trailing_edge_audit": {
+    "stations": 161,
+    "categorical_columns_identical": true,
+    "maximum_absolute_differences": {
+      "z_relative": 0.0,
+      "x_te_relative": 0.0
+    },
+    "identical": true
+  },
+  "acceptance": {
+    "at_least_1000_samples": true,
+    "all_unchanged_faces_numerically_identical": true,
+    "no_one_ring_normal_reversal": true,
+    "all_repaired_pair_minima_above_0p02": true,
+    "all_repaired_pair_normals_coherent": false,
+    "trailing_edge_identical": true,
+    "relative_volume_difference_below_1e_5": true
+  },
+  "accepted_for_local_repair": false,
+  "global_mesh_warning": "At least one retriangulated pair folds to opposing face normals during the frequency gait."
+}

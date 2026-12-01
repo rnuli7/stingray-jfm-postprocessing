@@ -1,0 +1,228 @@
+{
+  "original_path": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/geometry/repair_candidates/fish_edgeflip_v1.UCD",
+  "candidate_path": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/geometry/repair_candidates/fish_edgeflip_v2.UCD",
+  "mass_model": "closed polyhedron with uniform unit density",
+  "repair_set": "face933",
+  "solver_note": "FIND_COM_RIGID uses PSI<0 Eulerian cell occupancy; fluid-off solver tests are required to measure grid-discretized mass and COM.",
+  "coordinates_identical": true,
+  "changed_face_ids": [
+    933,
+    1910
+  ],
+  "original_topology": {
+    "source_path": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/geometry/repair_candidates/fish_edgeflip_v1.UCD",
+    "raw_nodes": 22769,
+    "welded_nodes": 4062,
+    "faces": 8120,
+    "unique_edges": 12180,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "euler_characteristic": 2,
+    "surface_area": 1.4527097076487472,
+    "signed_volume": 0.04327818086324401,
+    "centroid_x_mesh": 0.49181961578858274,
+    "centroid_y_mesh": 0.022569130670154525,
+    "centroid_z_mesh": -6.773622533513644e-05,
+    "amp_center_rel_x_mesh": -0.25331961578858275,
+    "amp_center_rel_y_mesh": -0.022569130670154525,
+    "amp_center_rel_z_mesh": 6.773622533513644e-05,
+    "length": 0.9978001263636364,
+    "half_width": 0.49898545727272725,
+    "x_relative_min": -0.23865808545454542,
+    "x_relative_max": 0.759142040909091,
+    "z_relative_min": -0.4989766627272727,
+    "z_relative_max": 0.49899425181818186
+  },
+  "candidate_topology": {
+    "source_path": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/geometry/repair_candidates/fish_edgeflip_v2.UCD",
+    "raw_nodes": 22769,
+    "welded_nodes": 4062,
+    "faces": 8120,
+    "unique_edges": 12180,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "euler_characteristic": 2,
+    "surface_area": 1.4527092601567593,
+    "signed_volume": 0.0432781752902169,
+    "centroid_x_mesh": 0.49181955390869897,
+    "centroid_y_mesh": 0.022569138794469305,
+    "centroid_z_mesh": -6.7735558628257e-05,
+    "amp_center_rel_x_mesh": -0.253319553908699,
+    "amp_center_rel_y_mesh": -0.022569138794469305,
+    "amp_center_rel_z_mesh": 6.7735558628257e-05,
+    "length": 0.9978001263636364,
+    "half_width": 0.49898545727272725,
+    "x_relative_min": -0.23865808545454542,
+    "x_relative_max": 0.759142040909091,
+    "z_relative_min": -0.4989766627272727,
+    "z_relative_max": 0.49899425181818186
+  },
+  "original_mass_properties": {
+    "surface_area": 1.4527097076487472,
+    "signed_volume": 0.04327818086324402,
+    "volume": 0.04327818086324402,
+    "unit_density_mass": 0.04327818086324402,
+    "centroid": [
+      0.49181961578858263,
+      0.022569130670154522,
+      -6.77362253351264e-05
+    ],
+    "inertia_tensor_centroid": [
+      [
+        0.00121689772980764,
+        0.0001506676495902884,
+        -7.569443359584117e-07
+      ],
+      [
+        0.0001506676495902884,
+        0.0031079645526380095,
+        9.88886121744842e-08
+      ],
+      [
+        -7.569443359584117e-07,
+        9.88886121744842e-08,
+        0.002020256101708291
+      ]
+    ],
+    "principal_moments": [
+      0.0012049680673005415,
+      0.0020202568132569538,
+      0.003119893503596445
+    ],
+    "principal_axes_columns": [
+      [
+        0.996879966019712,
+        0.0009349847947844321,
+        0.0789269228588781
+      ],
+      [
+        -0.07892692132291083,
+        -3.859804526164343e-05,
+        0.9968804038603014
+      ],
+      [
+        0.0009351144447688153,
+        -0.9999995621567163,
+        3.531785328721345e-05
+      ]
+    ],
+    "radii_of_gyration": [
+      0.1668603960925673,
+      0.21605722374946568,
+      0.2684944952691831
+    ],
+    "bounds_min": [
+      -0.00015808545454543133,
+      -0.05981184090909092,
+      -0.4989766627272727
+    ],
+    "bounds_max": [
+      0.9976420409090909,
+      0.13178897272727272,
+      0.49899425181818186
+    ]
+  },
+  "candidate_mass_properties": {
+    "surface_area": 1.4527092601567593,
+    "signed_volume": 0.0432781752902169,
+    "volume": 0.0432781752902169,
+    "unit_density_mass": 0.0432781752902169,
+    "centroid": [
+      0.49181955390869897,
+      0.022569138794469305,
+      -6.773555862824699e-05
+    ],
+    "inertia_tensor_centroid": [
+      [
+        0.0012168977074249667,
+        0.00015066748063158385,
+        -7.569582047538874e-07
+      ],
+      [
+        0.00015066748063158385,
+        0.0031079632655375763,
+        9.889042815301467e-08
+      ],
+      [
+        -7.569582047538874e-07,
+        9.889042815301467e-08,
+        0.002020254792619384
+      ]
+    ],
+    "principal_moments": [
+      0.001204968063599675,
+      0.0020202555041952588,
+      0.0031198921977869942
+    ],
+    "principal_axes_columns": [
+      [
+        0.996879968778018,
+        0.0009350034205391355,
+        0.07892688779966948
+      ],
+      [
+        -0.0789268862636298,
+        -3.859880971150595e-05,
+        0.9968804066360519
+      ],
+      [
+        0.0009351330739964535,
+        -0.9999995621392719,
+        3.531852840892191e-05
+      ]
+    ],
+    "radii_of_gyration": [
+      0.16686040657981704,
+      0.21605716766145483,
+      0.2684944563682505
+    ],
+    "bounds_min": [
+      -0.00015808545454543133,
+      -0.05981184090909092,
+      -0.4989766627272727
+    ],
+    "bounds_max": [
+      0.9976420409090909,
+      0.13178897272727272,
+      0.49899425181818186
+    ]
+  },
+  "global_comparison": {
+    "relative_surface_area_change": -3.0803951100999427e-07,
+    "relative_volume_change": -1.2877221278184692e-07,
+    "relative_unit_density_mass_change": -1.2877221278184692e-07,
+    "centroid_delta": [
+      -6.187988366157526e-08,
+      8.124314783419795e-09,
+      6.667068794149978e-10
+    ],
+    "centroid_delta_norm": 6.241449343488451e-08,
+    "centroid_delta_norm_over_L": 6.255210015090566e-08,
+    "relative_inertia_tensor_frobenius_change": 4.7387367708385085e-07,
+    "relative_principal_moment_changes": [
+      -3.0713398491144517e-09,
+      -6.479679645066128e-07,
+      -4.185429564040888e-07
+    ],
+    "bounds_identical": true
+  },
+  "local_patch_comparisons": [
+    {
+      "face_pair": [
+        933,
+        1910
+      ],
+      "old_minimum_quality": 0.24441022781801422,
+      "new_minimum_quality": 0.40524579058868654,
+      "old_patch_area": 3.6183645933266234e-05,
+      "new_patch_area": 3.573615394547433e-05,
+      "relative_patch_area_change": -0.012367244268784328,
+      "old_dihedral_angle_degrees": 25.47091893580883,
+      "new_dihedral_angle_degrees": 17.83169754968626,
+      "sampled_symmetric_max_distance": 0.0004564541105811197,
+      "sampled_symmetric_rms_distance": 0.00018754150610043093,
+      "sampled_symmetric_max_distance_over_L": 0.00045746046579951064,
+      "sampled_symmetric_rms_distance_over_L": 0.00018795498331304446
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "source": "/Users/rnuli95/Downloads/meeting_2026_08_26/fish.UCD",
+  "output": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/geometry/repair_candidates/fish_edgeflip_v2.UCD",
+  "repair_method": "local connectivity-only edge flips",
+  "repair_set": "anterior-plus-face933",
+  "changed_face_ids": [
+    933,
+    1447,
+    1910,
+    2177,
+    3448,
+    5572,
+    6126,
+    7207
+  ],
+  "repairs": [
+    {
+      "face_pair": [
+        5572,
+        1447
+      ],
+      "old_connectivity": {
+        "5572": [
+          15123,
+          15124,
+          15125
+        ],
+        "1447": [
+          2748,
+          2749,
+          2750
+        ]
+      },
+      "new_connectivity": {
+        "5572": [
+          15124,
+          15125,
+          2750
+        ],
+        "1447": [
+          2750,
+          2748,
+          15124
+        ]
+      },
+      "minimum_new_normal_alignment": 0.9993279902192458
+    },
+    {
+      "face_pair": [
+        3448,
+        7207
+      ],
+      "old_connectivity": {
+        "3448": [
+          8751,
+          8752,
+          8753
+        ],
+        "7207": [
+          20028,
+          20029,
+          20030
+        ]
+      },
+      "new_connectivity": {
+        "3448": [
+          8753,
+          8751,
+          20029
+        ],
+        "7207": [
+          20029,
+          20030,
+          8753
+        ]
+      },
+      "minimum_new_normal_alignment": 0.9714074333321687
+    },
+    {
+      "face_pair": [
+        6126,
+        2177
+      ],
+      "old_connectivity": {
+        "6126": [
+          16785,
+          16786,
+          16787
+        ],
+        "2177": [
+          4938,
+          4939,
+          4940
+        ]
+      },
+      "new_connectivity": {
+        "6126": [
+          16786,
+          16787,
+          4940
+        ],
+        "2177": [
+          4940,
+          4938,
+          16786
+        ]
+      },
+      "minimum_new_normal_alignment": 0.9845200545782465
+    },
+    {
+      "face_pair": [
+        933,
+        1910
+      ],
+      "old_connectivity": {
+        "933": [
+          1206,
+          1207,
+          1208
+        ],
+        "1910": [
+          4137,
+          4138,
+          4139
+        ]
+      },
+      "new_connectivity": {
+        "933": [
+          1207,
+          1208,
+          4138
+        ],
+        "1910": [
+          4138,
+          4139,
+          1207
+        ]
+      },
+      "minimum_new_normal_alignment": 0.9585396018417588
+    }
+  ],
+  "before": {
+    "raw_nodes": 22769,
+    "welded_nodes": 4062,
+    "faces": 8120,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "euler_characteristic": 2,
+    "surface_area": 1.452710223773225,
+    "signed_volume": 0.04327818872725039,
+    "minimum_quality": 0.000874833415055536,
+    "minimum_quality_face": 5572
+  },
+  "after": {
+    "raw_nodes": 22769,
+    "welded_nodes": 4062,
+    "faces": 8120,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "euler_characteristic": 2,
+    "surface_area": 1.4527092601567593,
+    "signed_volume": 0.0432781752902169,
+    "minimum_quality": 0.00611450801751737,
+    "minimum_quality_face": 7574
+  },
+  "relative_surface_area_change": -6.633232492170293e-07,
+  "relative_signed_volume_change": -3.104804956466367e-07
+}
