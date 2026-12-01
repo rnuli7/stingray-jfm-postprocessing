@@ -1,0 +1,162 @@
+# studies.yaml
+# Defines case groups used for comparison.
+
+studies:
+
+  post_steady_state_asymmetry_study:
+    title: "Post-steady-state asymmetry effectiveness study"
+    short_title: "Post-steady-state asymmetry"
+    description: >
+      Comparison of different asymmetry mechanisms used to generate
+      maneuvering response after the swimmer has reached steady-state
+      swimming speed.
+
+    cases:
+      - asym_inline
+      - asym_phase
+      - asym_amp
+      - asym_freq
+
+    reference_case: "asym_inline"
+
+    asymmetry_application:
+      mode: "post_steady_state"
+      start_cycle: null
+      description: >
+        Maneuvering asymmetry is activated after the swimmer reaches
+        steady-state swimming speed. The exact onset is defined by each
+        simulation dataset rather than hard-coded in post-processing.
+
+    maneuver:
+      lateral_direction_sign_paper: 1
+      yaw_direction_sign_paper: -1
+      description: >
+        In paper coordinates, positive z is the intended lateral maneuvering
+        direction. Clockwise yaw about the vertical y-axis is negative, so
+        yaw-direction-aligned quantities use sign -1.
+
+    default_time_window_cycles:
+      start: 0.0
+      end: null
+
+    default_cycle_average_window_cycles:
+      start: 8.0
+      end: null
+
+    phase_analysis:
+      profile_start_cycle: 8.0
+      description: >
+        Aggregate phase profiles use the post-transient cycles. Cycle-phase
+        maps retain the full analysis window to show asymmetry onset.
+
+    default_x_axis: "cycles"
+
+    primary_questions:
+      - "Which asymmetry mechanism generates the strongest maneuvering response?"
+      - "Which asymmetry mechanism provides the best maneuvering response per unit energetic cost?"
+      - "How do phase, amplitude, and frequency asymmetry affect forward speed, turning rate, and power consumption?"
+
+
+  startup_asymmetry_study:
+    title: "Startup asymmetry effectiveness study"
+    short_title: "Startup asymmetry"
+    description: >
+      Comparison of different asymmetry mechanisms applied from the start of
+      the simulation, before the swimmer reaches steady-state swimming speed.
+
+    cases:
+      - startup_inline
+      - startup_phase
+      - startup_amp
+      - startup_freq
+
+    temporarily_excluded_cases:
+      freq_v2:
+        reason: >
+          Wider-domain frequency rerun used only for numerical-stability
+          diagnostics; do not include it in routine study or paper figures.
+
+    reference_case: "startup_inline"
+
+    asymmetry_application:
+      mode: "simulation_start"
+      start_cycle: 0.0
+      description: >
+        Maneuvering asymmetry is active from the start of the simulation at
+        t/T = 0.
+
+    maneuver:
+      lateral_direction_sign_paper: 1
+      yaw_direction_sign_paper: -1
+      description: >
+        In paper coordinates, positive z is the intended lateral maneuvering
+        direction. Clockwise yaw about the vertical y-axis is negative, so
+        yaw-direction-aligned quantities use sign -1.
+
+    default_time_window_cycles:
+      start: 0.0
+      end: null
+
+    default_cycle_average_window_cycles:
+      start: 8.0
+      end: null
+
+    phase_analysis:
+      profile_start_cycle: 1.0
+      description: >
+        Aggregate phase profiles omit the initialization cycle. Cycle-phase
+        maps and frequency beat plots retain cycle 0 to show startup evolution.
+
+    default_x_axis: "cycles"
+
+    primary_questions:
+      - "How does asymmetry applied from startup affect acceleration and speed development?"
+      - "Which startup asymmetry mechanism generates the strongest maneuvering response?"
+      - "How does startup asymmetry change force, turning response, and energetic cost?"
+
+
+  control_surface_study:
+    title: "Control-surface effectiveness study"
+    short_title: "Control-surface study"
+    description: >
+      Comparison of different fin regions used as control surfaces to generate
+      maneuvering response.
+
+    cases:
+      - ctrl_inline
+      - ctrl_inner_fin
+      - ctrl_outer_fin
+      - ctrl_combined
+
+    # No baseline is assigned here yet.
+    # Individual figures can define their own reference case if normalization is needed.
+    reference_case: ctrl_inline
+
+    maneuver:
+      lateral_direction_sign_paper: 1
+      yaw_direction_sign_paper: -1
+      description: >
+        In paper coordinates, positive z is the intended lateral maneuvering
+        direction. Clockwise yaw about the vertical y-axis is negative, so
+        yaw-direction-aligned quantities use sign -1.
+
+    default_time_window_cycles:
+      start: 0.0
+      end: null
+
+    default_cycle_average_window_cycles:
+      start: 8.0
+      end: null
+
+    phase_analysis:
+      profile_start_cycle: 8.0
+      description: >
+        Aggregate phase profiles use post-transient cycles while cycle-phase
+        maps retain the full analysis window.
+
+    default_x_axis: "cycles"
+
+    primary_questions:
+      - "Which control surface produces the strongest maneuvering response?"
+      - "Which control surface gives the best turning response relative to power input?"
+      - "How do inner-fin, outer-fin, and combined control surfaces differ in speed retention and maneuvering authority?"

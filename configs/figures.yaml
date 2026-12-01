@@ -1,0 +1,47 @@
+# figures.yaml
+# Figure definitions will be added progressively as the paper develops.
+
+metadata:
+  description: "Figure configuration file for JFM post-processing."
+  default_output_format: "pdf"
+
+figures: {}
+
+# Example structure for future use:
+#
+# figures:
+#
+#   fig_asym_force_overlay:
+#     study: "post_steady_state_asymmetry_study"
+#     figure_type: "time_history_overlay"
+#     cases:
+#       - asym_inline
+#       - asym_phase
+#       - asym_amp
+#       - asym_freq
+#     quantity: "Fx_total"
+#     x_axis: "cycles"
+#     time_window_cycles:
+#       start: 1.0
+#       end: null
+#     output:
+#       folder: "paper"
+#       filename: "fig_asym_force_overlay.pdf"
+#
+#   fig_asym_performance_summary:
+#     study: "post_steady_state_asymmetry_study"
+#     figure_type: "normalized_bar"
+#     cases:
+#       - asym_phase
+#       - asym_amp
+#       - asym_freq
+#     reference_case: "asym_inline"
+#     quantities:
+#       - "U_mean"
+#       - "Fx_mean"
+#       - "P_mean_abs"
+#       - "yaw_rate_rms"
+#       - "yaw_per_cost"
+#     output:
+#       folder: "paper"
+#       filename: "fig_asym_performance_summary.pdf"

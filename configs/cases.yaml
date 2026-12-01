@@ -1,0 +1,354 @@
+# cases.yaml
+# Central database of all simulation cases.
+
+metadata:
+  description: "Simulation cases for stingray maneuvering JFM post-processing."
+  # Exact base period from FREQ_ST = 2.385D0 in gait.F90.
+  time_period: 0.4192872117400419
+  time_period_source: "gait.F90: 1/FREQ_ST"
+  time_period_units: "s"
+  nondimensional_time_symbol: "t_star"
+
+  default_phase_bins: 32
+
+  coordinate_transform:
+    name: "sim_to_paper_forward_positive"
+    description: >
+      Transform simulation coordinates to paper/post-processing coordinates.
+      The swimmer swims in the negative x direction in the simulation.
+      For paper-level post-processing, x and z are flipped so that the swimmer
+      swims in the positive x direction while preserving the right-hand rule.
+    x_sign: -1
+    y_sign: 1
+    z_sign: -1
+
+file_patterns:
+  force_total: "FORCE1.TXT"
+  force_right_pec: "RIGHT_PEC_F.TXT"
+  force_left_pec: "LEFT_PEC_F.TXT"
+
+  power_total: "POWER1.TXT"
+  power_right_pec: "POWER1_RIGHT.TXT"
+  power_left_pec: "POWER1_LEFT.TXT"
+
+  moment: "MOMENT1.TXT"
+
+  kinematics: "KINEMATICS.TXT"
+
+  h5: "h5/V*.H5"
+  plt: "plt/P3D*.plt"
+  dat: "dat/*.dat"
+
+cases:
+
+  # ------------------------------------------------------------
+  # Post-steady-state asymmetry study
+  # ------------------------------------------------------------
+
+  asym_inline:
+    study: "post_steady_state_asymmetry_study"
+    label: "Inline"
+    short_label: "Inline"
+    description: "Baseline inline swimming case for the post-steady-state asymmetry study."
+    case_type: "baseline"
+    is_baseline: true
+
+    raw_dir: "post_steady_state_asymmetry_study/asym_inline"
+    processed_dir: "post_steady_state_asymmetry_study/asym_inline"
+
+    color_key: "asym_inline"
+    line_style: "-"
+    marker: "o"
+    plot_order: 1
+
+    prescribed_gait:
+      swim_mode: 0
+
+  asym_phase:
+    study: "post_steady_state_asymmetry_study"
+    label: "Phase asymmetry"
+    short_label: "Phase"
+    description: "Phase asymmetry applied after steady-state swimming is reached."
+    case_type: "asymmetry"
+    is_baseline: false
+
+    raw_dir: "post_steady_state_asymmetry_study/asym_phase"
+    processed_dir: "post_steady_state_asymmetry_study/asym_phase"
+
+    color_key: "asym_phase"
+    line_style: "-"
+    marker: "s"
+    plot_order: 2
+
+    prescribed_gait:
+      swim_mode: 1
+
+  asym_amp:
+    study: "post_steady_state_asymmetry_study"
+    label: "Amplitude asymmetry"
+    short_label: "Amplitude"
+    description: "Amplitude asymmetry applied after steady-state swimming is reached."
+    case_type: "asymmetry"
+    is_baseline: false
+
+    raw_dir: "post_steady_state_asymmetry_study/asym_amp"
+    processed_dir: "post_steady_state_asymmetry_study/asym_amp"
+
+    color_key: "asym_amp"
+    line_style: "-"
+    marker: "^"
+    plot_order: 3
+
+    prescribed_gait:
+      swim_mode: 2
+
+  asym_freq:
+    study: "post_steady_state_asymmetry_study"
+    label: "Frequency asymmetry"
+    short_label: "Frequency"
+    description: "Frequency asymmetry applied after steady-state swimming is reached."
+    case_type: "asymmetry"
+    is_baseline: false
+
+    raw_dir: "post_steady_state_asymmetry_study/asym_freq"
+    processed_dir: "post_steady_state_asymmetry_study/asym_freq"
+
+    color_key: "asym_freq"
+    line_style: "-"
+    marker: "D"
+    plot_order: 4
+
+    prescribed_gait:
+      swim_mode: 4
+
+    phase_analysis:
+      modified_fin: "left_pec"
+      frequency_ratio_to_base: 1.2
+      phase_offset_cycles: 0.0
+      definition: >
+        The left fin undulates 20 percent faster than the right/base fin.
+        The joint gait repeats after 5 base periods or 6 left-fin periods.
+
+
+  # ------------------------------------------------------------
+  # Startup asymmetry study
+  # ------------------------------------------------------------
+
+  startup_inline:
+    study: "startup_asymmetry_study"
+    label: "Inline"
+    short_label: "Inline"
+    description: "Baseline inline swimming case for the startup asymmetry study."
+    case_type: "baseline"
+    is_baseline: true
+
+    raw_dir: "startup_asymmetry_study/startup_inline"
+    processed_dir: "startup_asymmetry_study/startup_inline"
+
+    color_key: "asym_inline"
+    line_style: "-"
+    marker: "o"
+    plot_order: 1
+
+    prescribed_gait:
+      swim_mode: 0
+
+  startup_phase:
+    study: "startup_asymmetry_study"
+    label: "Phase asymmetry"
+    short_label: "Phase"
+    description: "Phase asymmetry applied from the start of the simulation."
+    case_type: "asymmetry"
+    is_baseline: false
+
+    raw_dir: "startup_asymmetry_study/startup_phase"
+    processed_dir: "startup_asymmetry_study/startup_phase"
+
+    color_key: "asym_phase"
+    line_style: "-"
+    marker: "s"
+    plot_order: 2
+
+    prescribed_gait:
+      swim_mode: 1
+
+  startup_amp:
+    study: "startup_asymmetry_study"
+    label: "Amplitude asymmetry"
+    short_label: "Amplitude"
+    description: "Amplitude asymmetry applied from the start of the simulation."
+    case_type: "asymmetry"
+    is_baseline: false
+
+    raw_dir: "startup_asymmetry_study/startup_amp"
+    processed_dir: "startup_asymmetry_study/startup_amp"
+
+    color_key: "asym_amp"
+    line_style: "-"
+    marker: "^"
+    plot_order: 3
+
+    prescribed_gait:
+      swim_mode: 2
+
+  startup_freq:
+    study: "startup_asymmetry_study"
+    label: "Frequency asymmetry"
+    short_label: "Frequency"
+    description: "Frequency asymmetry applied from the start of the simulation."
+    case_type: "asymmetry"
+    is_baseline: false
+
+    raw_dir: "startup_asymmetry_study/startup_freq"
+    processed_dir: "startup_asymmetry_study/startup_freq"
+
+    color_key: "asym_freq"
+    line_style: "-"
+    marker: "D"
+    plot_order: 4
+
+    prescribed_gait:
+      swim_mode: 4
+
+    phase_analysis:
+      modified_fin: "left_pec"
+      frequency_ratio_to_base: 1.2
+      phase_offset_cycles: 0.0
+      definition: >
+        The left fin undulates 20 percent faster than the right/base fin.
+        The joint gait repeats after 5 base periods or 6 left-fin periods.
+
+    # The record is approved through the t/T = 5 boundary. Keeping that
+    # boundary permits interpolation of the final retained complete cycle,
+    # while all contaminated samples after it remain excluded from plots.
+    approved_plot_window:
+      start_cycle: 0.0
+      end_cycle: 5.0
+      reason: >
+        Numerical artifacts after t/T = 5 are not approved for comparison.
+        Cycle-resolved plots may therefore retain cycles 0 through 4, with
+        markers at t/T = 0.5 through 4.5.
+
+    # This gate is intentionally stricter than approved_plot_window. The
+    # reduced response histories remain usable through t/T = 5, but flow-field
+    # interpretation is restricted to frames safely before the first observed
+    # nose-region instability near physical time t = 1.40.
+    flow_field_validity:
+      clean_through_time: 1.30
+      artifact_onset_time: 1.40
+      source: "Q-criterion rendering and adaptive-time-step diagnostics"
+      reason: >
+        Use t <= 1.30 for manuscript flow physics. Treat 1.30 < t < 1.40 as
+        a transition interval and exclude t >= 1.40 from physical
+        interpretation until the corrected frequency simulation is available.
+
+  freq_v2:
+    study: "startup_asymmetry_study"
+    label: "Frequency asymmetry v2"
+    short_label: "Frequency v2"
+    description: >
+      Wider-domain diagnostic rerun of the startup frequency-asymmetry case.
+      This test case is excluded from routine study and manuscript figures.
+    case_type: "diagnostic"
+    is_baseline: false
+
+    raw_dir: "startup_asymmetry_study/freq_v2"
+    processed_dir: "startup_asymmetry_study/freq_v2"
+
+    color_key: "freq_v2"
+    line_style: "--"
+    marker: "v"
+    plot_order: 5
+
+    prescribed_gait:
+      swim_mode: 4
+
+    # The prescribed kinematics are identical to startup_freq. This permits
+    # reuse of its source-faithful gait-driver table while all response event
+    # times still come from the freq_v2 TXT histories.
+    gait_driver_source_case: "startup_freq"
+
+    phase_analysis:
+      modified_fin: "left_pec"
+      frequency_ratio_to_base: 1.2
+      phase_offset_cycles: 0.0
+      definition: >
+        The left fin undulates 20 percent faster than the right/base fin.
+        The joint gait repeats after 5 base periods or 6 left-fin periods.
+
+    flow_field_validity:
+      clean_through_time: 1.30
+      artifact_onset_time: 1.40
+      source: "Q-criterion rendering and adaptive-time-step diagnostics"
+      reason: >
+        Use t <= 1.30 for manuscript flow physics. Treat 1.30 < t < 1.40 as
+        a transition interval and exclude t >= 1.40 from physical
+        interpretation until the frequency instability is corrected.
+
+  # ------------------------------------------------------------
+  # Control-surface study
+  # ------------------------------------------------------------
+
+  ctrl_inline:
+    study: "control_surface_study"
+    label: "Inline"
+    short_label: "Inline"
+    description: "Baseline inline swimming case used as the reference for the control-surface study."
+    case_type: "baseline"
+    is_baseline: true
+
+    raw_dir: "control_surface_study/ctrl_inline"
+    processed_dir: "control_surface_study/ctrl_inline"
+
+    color_key: "ctrl_inline"
+    line_style: "-"
+    marker: "o"
+    plot_order: 0
+
+  ctrl_inner_fin:
+    study: "control_surface_study"
+    label: "Inner fin"
+    short_label: "Inner"
+    description: "Maneuvering case generated using the inner-fin control surface."
+    case_type: "control_surface"
+    is_baseline: false
+
+    raw_dir: "control_surface_study/ctrl_inner_fin"
+    processed_dir: "control_surface_study/ctrl_inner_fin"
+
+    color_key: "ctrl_inner_fin"
+    line_style: "-"
+    marker: "s"
+    plot_order: 1
+
+  ctrl_outer_fin:
+    study: "control_surface_study"
+    label: "Outer fin"
+    short_label: "Outer"
+    description: "Maneuvering case generated using the outer-fin control surface."
+    case_type: "control_surface"
+    is_baseline: false
+
+    raw_dir: "control_surface_study/ctrl_outer_fin"
+    processed_dir: "control_surface_study/ctrl_outer_fin"
+
+    color_key: "ctrl_outer_fin"
+    line_style: "-"
+    marker: "^"
+    plot_order: 2
+
+  ctrl_combined:
+    study: "control_surface_study"
+    label: "Combined"
+    short_label: "Combined"
+    description: "Maneuvering case generated using combined inner- and outer-fin control surfaces."
+    case_type: "control_surface"
+    is_baseline: false
+
+    raw_dir: "control_surface_study/ctrl_combined"
+    processed_dir: "control_surface_study/ctrl_combined"
+
+    color_key: "ctrl_combined"
+    line_style: "-"
+    marker: "D"
+    plot_order: 3

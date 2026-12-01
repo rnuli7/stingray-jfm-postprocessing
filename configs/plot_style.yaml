@@ -1,0 +1,209 @@
+# plot_style.yaml
+# Publication-style plotting configuration for JFM figures.
+
+style:
+  name: "jfm_clean"
+  description: >
+    Clean white-background figure style for journal-quality plots.
+    Designed for readable JFM-style line plots, bar charts, spectra,
+    phase-averaged maps, and comparison figures.
+
+  background:
+    figure_facecolor: "white"
+    axes_facecolor: "white"
+    savefig_facecolor: "white"
+    transparent: false
+
+  fonts:
+    family: "serif"
+    serif:
+      - "Times New Roman"
+      - "Times"
+      - "DejaVu Serif"
+      - "STIXGeneral"
+    mathtext_fontset: "stix"
+
+    sizes:
+      title: 9
+      axis_label: 8
+      tick_label: 7
+      legend: 7
+      annotation: 7
+
+  figure_sizes:
+    # Approximate journal-style sizes in inches.
+    single_column:
+      width: 3.35
+      height: 2.45
+
+    one_and_half_column:
+      width: 5.20
+      height: 3.30
+
+    double_column:
+      width: 6.85
+      height: 4.20
+
+    square:
+      width: 3.35
+      height: 3.10
+
+  lines:
+    default_linewidth: 0.6
+    thin_linewidth: 0.5
+    thick_linewidth: 1.0
+    marker_size: 4.5
+    marker_edge_width: 0.6
+
+  axes:
+    linewidth: 0.5
+    grid: false
+    grid_linewidth: 0.4
+    grid_alpha: 0.25
+    spine_visibility:
+      top: true
+      right: true
+      left: true
+      bottom: true
+
+  ticks:
+    direction: "in"
+    top: true
+    right: true
+    bottom: true
+    left: true
+    major_size: 2.8
+    minor_size: 1.5
+    major_width: 0.5
+    minor_width: 0.5
+    pad: 2.0
+    use_minor_ticks: false
+
+  legend:
+    frameon: false
+    handlelength: 2.0
+    borderaxespad: 0.4
+    labelspacing: 0.3
+    columnspacing: 0.8
+
+  export:
+    formats:
+      - "pdf"
+      - "png"
+    dpi: 600
+    bbox_inches: "tight"
+    pad_inches: 0.03
+
+  colors:
+    # White-background paper palette. Hex values are canonical.
+    black: "#000000"
+    dark_gray: "#4D4D4D"
+    medium_gray: "#808080"
+    light_gray: "#BDBDBD"
+
+    asym_inline: "#A7945A"  # RGB (167, 148, 90)
+    asym_phase: "#9A3030"   # RGB (154, 48, 48)
+    asym_amp: "#E07A0A"     # RGB (224, 122, 10)
+    asym_freq: "#5F5687"    # RGB (95, 86, 135)
+    freq_v2: "#0072B2"       # Diagnostic-only blue for the frequency rerun
+
+    fin_right: "#0072B2"
+    fin_left: "#009E73"
+
+    ctrl_inline: "#A7945A"
+    ctrl_inner_fin: "#E69F00"
+    ctrl_outer_fin: "#56B4E9"
+    ctrl_combined: "#CC79A7"
+
+  case_styles:
+
+    asym_inline:
+      color: "#A7945A"
+      linestyle: "-"
+      marker: "o"
+      linewidth: 0.6
+      label: "Inline"
+
+    asym_phase:
+      color: "#9A3030"
+      linestyle: "-"
+      marker: "s"
+      linewidth: 0.6
+      label: "Phase"
+
+    asym_amp:
+      color: "#E07A0A"
+      linestyle: "-"
+      marker: "^"
+      linewidth: 0.6
+      label: "Amplitude"
+
+    asym_freq:
+      color: "#5F5687"
+      linestyle: "-"
+      marker: "D"
+      linewidth: 0.6
+      label: "Frequency"
+
+    startup_inline:
+      color: "#A7945A"
+      linestyle: "-"
+      marker: "o"
+      linewidth: 0.6
+      label: "Inline"
+
+    startup_phase:
+      color: "#9A3030"
+      linestyle: "-"
+      marker: "s"
+      linewidth: 0.6
+      label: "Phase"
+
+    startup_amp:
+      color: "#E07A0A"
+      linestyle: "-"
+      marker: "^"
+      linewidth: 0.6
+      label: "Amplitude"
+
+    startup_freq:
+      color: "#5F5687"
+      linestyle: "-"
+      marker: "D"
+      linewidth: 0.6
+      label: "Frequency"
+
+    freq_v2:
+      color: "#0072B2"
+      linestyle: "--"
+      marker: "v"
+      linewidth: 0.6
+      label: "Frequency v2"
+
+    ctrl_inline:
+      color: "#A7945A"
+      linestyle: "-"
+      marker: "o"
+      linewidth: 0.6
+      label: "Inline"
+
+    ctrl_inner_fin:
+      color: "#E69F00"
+      linestyle: "-"
+      marker: "s"
+      linewidth: 0.6
+      label: "Inner fin"
+
+    ctrl_outer_fin:
+      color: "#56B4E9"
+      linestyle: "-"
+      marker: "^"
+      linewidth: 0.6
+      label: "Outer fin"
+
+    ctrl_combined:
+      color: "#CC79A7"
+      linestyle: "-"
+      marker: "D"
+      linewidth: 0.6
+      label: "Combined"

@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stingray-jfm-postprocessing"
+version = "0.2.0"
+description = "Post-processing and HDF5 diagnostics for the stingray JFM study"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "h5py>=3.8",
+  "hdf5plugin",
+  "matplotlib>=3.7",
+  "numpy>=1.24",
+  "pandas>=2.0",
+  "PyYAML>=6.0",
+  "scipy>=1.10",
+  "scikit-image>=0.21",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+stingray-h5-diagnostics = "stingray_pp.h5_diagnostics.cli:main"
+stingray-flow-manifest = "stingray_pp.flow_event_manifest_cli:main"
+stingray-flow-manifest-remap = "stingray_pp.flow_manifest_h5_cli:main"
+stingray-surface-loading = "stingray_pp.surface_loading_cli:main"
+stingray-vortex-sections = "stingray_pp.vortex_sections_cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,33 @@
+# paths.template.yaml
+# Copy this file to paths.local.yaml or paths.remote.yaml and edit the paths.
+# Do not commit paths.local.yaml or paths.remote.yaml to Git.
+
+project:
+  name: "stingray-jfm-postprocessing"
+
+paths:
+  # Root directory containing raw, processed, figures, and Tecplot exports.
+  # This should point to the external data directory, not the GitHub code repository.
+  data_root: "/path/to/stingray-jfm-data"
+
+  # Raw simulation output.
+  raw_root: "/path/to/stingray-jfm-data/raw"
+
+  # Reduced post-processed files generated from raw data.
+  processed_root: "/path/to/stingray-jfm-data/processed"
+
+  # Generated figures.
+  figures_root: "/path/to/stingray-jfm-data/figures"
+
+  # Tecplot-rendered images and related files.
+  tecplot_exports_root: "/path/to/stingray-jfm-data/tecplot_exports"
+
+  # Small reference data stored inside the GitHub repository.
+  sample_data_root: "./sample_data"
+
+runtime:
+  # Set to true on the remote machine where full H5 files are available.
+  full_h5_available: false
+
+  # Default number of workers for local processing.
+  default_workers: 4
