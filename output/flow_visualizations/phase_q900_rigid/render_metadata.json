@@ -1,0 +1,27 @@
+{
+  "phase_results": "/Users/rnuli95/Downloads/meeting_2026_11_02/Lauder/results/phase",
+  "section_root": "/Users/rnuli95/Downloads/meeting_2026_11_02/Lauder/results/component_sections_q900",
+  "frame_count": 16,
+  "pose_source": "rigid",
+  "q_threshold": 900.0,
+  "surface_vtk_pressure_offset_cells": 0.75,
+  "quantitative_pressure_offset_cells": 0.5,
+  "robust_percentile": 99.0,
+  "fixed_limits": {
+    "pressure_gauge": 1.063444867134094,
+    "moment_density_maneuver": 0.19064364328980435,
+    "omega_x_paper": 139.39721679687509
+  },
+  "fixed_projection_bounds": {
+    "x": [
+      -0.9004781282442063,
+      0.5328546870993824
+    ],
+    "z": [
+      -0.6558637266750633,
+      0.7437041470701999
+    ]
+  },
+  "render_backend": "matplotlib_top_projection",
+  "coordinate_system": "paper body frame: x=-x_body_sim, y=y_body_sim, z=-z_body_sim"
+}
