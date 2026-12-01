@@ -1,0 +1,10 @@
+check,value,expected,status
+phase surface selections,16,16,pass
+fixed-Q frames,16,16,pass
+successful local sections,96,96,pass
+inline global Q asymmetry maximum,0.0149343925040941,<=0.05,pass
+inline top-three circulation asymmetry maximum,0.1634050901796479,<=0.05,fail
+surface pose source,rigid,rigid,pass
+quantitative pressure offset cells,0.5,0.5,pass
+surface validity fraction minimum,1.0,>=0.98,pass
+maximum rotation orthogonality error,0.0002237317896917,<1e-3,pass
