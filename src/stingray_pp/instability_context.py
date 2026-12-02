@@ -317,8 +317,11 @@ def enrich_geometry_context(
             result[f"com_to_{axis}_upper_plane"] = faces[-1] - center
             points = result.get(f"nominal_nose_{axis}", center).to_numpy()
             cell = np.clip(np.searchsorted(faces, points, side="right") - 1, 0, len(centers) - 1)
-            result[f"probe_grid_d{axis}"] = np.diff(faces)[cell]
-            result[f"probe_grid_fraction_{axis}"] = (points - faces[cell]) / np.diff(faces)[cell]
+            valid = np.isfinite(points) & (points >= faces[0]) & (points <= faces[-1])
+            result[f"probe_grid_d{axis}"] = np.where(valid, np.diff(faces)[cell], np.nan)
+            result[f"probe_grid_fraction_{axis}"] = np.where(
+                valid, (points - faces[cell]) / np.diff(faces)[cell], np.nan
+            )
         result["com_to_nearest_spanwise_plane"] = result[
             ["com_to_z_lower_plane", "com_to_z_upper_plane"]
         ].min(axis=1)

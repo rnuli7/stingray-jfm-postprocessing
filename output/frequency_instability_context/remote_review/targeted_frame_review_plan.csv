@@ -1,0 +1,16 @@
+case_id,time_estimate,frame_id_estimate,purpose,timing_caveat
+freq_v2,1.3,130,pre-onset reference,Match H5 T and rigid T; filename frame is only a proposal.
+freq_v2,1.38,138,last healthy bracket candidate,Match H5 T and rigid T; filename frame is only a proposal.
+freq_v2,1.39,139,onset bracket,Match H5 T and rigid T; filename frame is only a proposal.
+freq_v2,1.4,140,reported first disturbance,Match H5 T and rigid T; filename frame is only a proposal.
+freq_v2,1.41,141,first collapse vicinity,Match H5 T and rigid T; filename frame is only a proposal.
+freq_v2,1.42,142,first collapse growth,Match H5 T and rigid T; filename frame is only a proposal.
+freq_v2,1.46,146,first episode tail,Match H5 T and rigid T; filename frame is only a proposal.
+freq_v2,0.98,98,same base-clock phase approximately,Match H5 T and rigid T; filename frame is only a proposal.
+freq_v2,1.05,105,same fast-fin clock phase approximately,Match H5 T and rigid T; filename frame is only a proposal.
+inline,1.4,140,same-time symmetric control,Match H5 T and rigid T; filename frame is only a proposal.
+amp,1.4,140,same-time amplitude control,Match H5 T and rigid T; filename frame is only a proposal.
+amp,1.6,160,matched spanwise COM control approximately,Match H5 T and rigid T; filename frame is only a proposal.
+amp,1.87,187,closest full-orientation control approximately,Match H5 T and rigid T; filename frame is only a proposal.
+amp,2.1,210,matched-heading control approximately,Match H5 T and rigid T; filename frame is only a proposal.
+phase,1.4,140,same-time phase control,Match H5 T and rigid T; filename frame is only a proposal.

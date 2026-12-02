@@ -1,0 +1,187 @@
+{
+  "inline": {
+    "rigid_pose_unsupported_rows": 8,
+    "first_unsupported_time": 2.761,
+    "interpolated_rotation_orthogonality_error_max": 1.5393297208005423e-15,
+    "pose_com_vs_kinematics_max_distance": 0.0003136867598549313,
+    "valid_pose_grid_spacing_ranges": {
+      "x": [
+        0.0045454545454499,
+        0.0045454545454601
+      ],
+      "y": [
+        0.002,
+        0.002
+      ],
+      "z": [
+        0.0036363636363598,
+        0.00363636363637
+      ]
+    },
+    "grid_bounds": {
+      "x": [
+        0.0,
+        4.0
+      ],
+      "y": [
+        0.0,
+        2.0
+      ],
+      "z": [
+        0.0,
+        3.6
+      ]
+    }
+  },
+  "amp": {
+    "rigid_pose_unsupported_rows": 2,
+    "first_unsupported_time": 2.761,
+    "interpolated_rotation_orthogonality_error_max": 1.4266607576360371e-15,
+    "pose_com_vs_kinematics_max_distance": 0.0003865999185324953,
+    "valid_pose_grid_spacing_ranges": {
+      "x": [
+        0.0045454545454499,
+        0.0045454545454601
+      ],
+      "y": [
+        0.002,
+        0.002
+      ],
+      "z": [
+        0.0036363636363598,
+        0.00363636363637
+      ]
+    },
+    "grid_bounds": {
+      "x": [
+        0.0,
+        4.0
+      ],
+      "y": [
+        0.0,
+        2.0
+      ],
+      "z": [
+        0.0,
+        3.6
+      ]
+    }
+  },
+  "phase": {
+    "rigid_pose_unsupported_rows": 8,
+    "first_unsupported_time": 2.8209999999999997,
+    "interpolated_rotation_orthogonality_error_max": 1.429220589816771e-15,
+    "pose_com_vs_kinematics_max_distance": 0.00021760410912794449,
+    "valid_pose_grid_spacing_ranges": {
+      "x": [
+        0.0045454545454499,
+        0.0045454545454601
+      ],
+      "y": [
+        0.002,
+        0.002
+      ],
+      "z": [
+        0.0036363636363598,
+        0.00363636363637
+      ]
+    },
+    "grid_bounds": {
+      "x": [
+        0.0,
+        4.0
+      ],
+      "y": [
+        0.0,
+        2.0
+      ],
+      "z": [
+        0.0,
+        3.6
+      ]
+    }
+  },
+  "freq_v2": {
+    "rigid_pose_unsupported_rows": 8,
+    "first_unsupported_time": 2.521,
+    "interpolated_rotation_orthogonality_error_max": 1.5708756859495517e-15,
+    "pose_com_vs_kinematics_max_distance": 0.0003685659573937746,
+    "valid_pose_grid_spacing_ranges": {
+      "x": [
+        0.0045454545454499,
+        0.0045454545454601
+      ],
+      "y": [
+        0.002,
+        0.002
+      ],
+      "z": [
+        0.0036363636363598,
+        0.0036363636376339
+      ]
+    },
+    "grid_bounds": {
+      "x": [
+        0.0,
+        4.0
+      ],
+      "y": [
+        0.0,
+        2.0
+      ],
+      "z": [
+        0.0,
+        3.6
+      ]
+    }
+  },
+  "freq_original": {
+    "rigid_pose_unsupported_rows": 3,
+    "first_unsupported_time": 2.361,
+    "interpolated_rotation_orthogonality_error_max": 1.437094252224797e-15,
+    "pose_com_vs_kinematics_max_distance": 0.0003685768482034067,
+    "valid_pose_grid_spacing_ranges": {
+      "x": [
+        0.0045454545454499,
+        0.0045454545454601
+      ],
+      "y": [
+        0.002,
+        0.002
+      ],
+      "z": [
+        0.0036363636363598,
+        0.00363636363637
+      ]
+    },
+    "grid_bounds": {
+      "x": [
+        0.0,
+        4.0
+      ],
+      "y": [
+        0.0,
+        2.0
+      ],
+      "z": [
+        0.0,
+        3.6
+      ]
+    }
+  },
+  "provenance": {
+    "input_directory": "/Users/rnuli95/Downloads/frequency_issue/frequency_instability_context",
+    "history_sha256": "83853e3e978174b12f42d4ad8e307ae99cb85be28ec6bbe75e17fa6a8340a87f",
+    "review_window": [
+      0.1,
+      1.3
+    ],
+    "nominal_rotation_intervals": [
+      0.01,
+      0.02,
+      0.04
+    ],
+    "boundary_condition": "free-slip (confirmed by user)",
+    "warning": "Frame/scale interpretation is an evidence-based hypothesis, not a solver correction."
+  }
+}

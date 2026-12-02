@@ -134,6 +134,9 @@ class InstabilityContextTests(unittest.TestCase):
             self.assertAlmostEqual(result.orientation_change_deg.iloc[1], 45)
             self.assertAlmostEqual(result.com_to_nearest_spanwise_plane.iloc[1], 2)
             self.assertTrue(np.isnan(result.heading_from_matrix_deg.iloc[-1]))
+            for axis in "xyz":
+                self.assertTrue(np.isnan(result[f"probe_grid_d{axis}"].iloc[-1]))
+                self.assertTrue(np.isnan(result[f"probe_grid_fraction_{axis}"].iloc[-1]))
             self.assertIn("slerp", audit["rigid_pose"])
 
 

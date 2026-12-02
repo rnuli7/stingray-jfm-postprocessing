@@ -1,5 +1,11 @@
 # Frequency-instability trigger audit
 
+**Remote follow-up, 1 December 2026:**
+[Remote Results and Next Steps](frequency_instability_remote_review.md)
+adds full-pose evidence, identical parsed domain bounds, and a newly identified
+approximately threefold angular-rate discrepancy. The local findings below
+remain the record of the initial, shorter-history audit.
+
 ## Purpose and available evidence
 
 This is numerical debugging, not manuscript flow-physics analysis. The objective
