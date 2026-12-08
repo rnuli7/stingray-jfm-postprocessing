@@ -1,0 +1,58 @@
+{
+  "status": "NO_MULTIPLE_ADVANCE_DETECTED",
+  "reason": "The one-step orientation rate approximately matches the reported angular velocity despite multiple coupling visits.",
+  "physical_steps": 25,
+  "expected_steps": 25,
+  "summarizer_version": 2,
+  "input_log": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/output/orientation_fix_validation/fixed_visits3_dt5e-05_vary0/ROTATION_SMOKE.csv",
+  "input_log_sha256": "7e4a5d35977835bc4ae827924f4b42804f3273bd53f76108afa19b9c98a08090",
+  "logged_physical_steps": 25,
+  "excluded_physical_steps": 0,
+  "excluded_steps": [],
+  "analyzed_step_range": [
+    1,
+    25
+  ],
+  "analyzed_time_range": [
+    0.0,
+    0.00125
+  ],
+  "timing_warning": null,
+  "coupling_visits_min": 3,
+  "coupling_visits_median": 3.0,
+  "coupling_visits_max": 3,
+  "angular_velocity_norm_max": 0.2,
+  "step_fit_body_assumed": {
+    "gain": 0.9999999999661614,
+    "unit_relative_error": 3.878681502877461e-11,
+    "fitted_relative_residual": 1.8956729345677977e-11
+  },
+  "step_fit_lab_assumed": {
+    "gain": 0.9800665778080366,
+    "unit_relative_error": 0.1996668332972387,
+    "fitted_relative_residual": 0.19866933079526233
+  },
+  "best_fitting_reported_frame": "body",
+  "per_visit_fit_body_assumed": {
+    "gain": null,
+    "unit_relative_error": null,
+    "fitted_relative_residual": null
+  },
+  "per_visit_fit_lab_assumed": {
+    "gain": null,
+    "unit_relative_error": null,
+    "fitted_relative_residual": null
+  },
+  "translation_fit": {
+    "gain": 0.9999999999987796,
+    "unit_relative_error": 1.6498062378922642e-12,
+    "fitted_relative_residual": 1.1102230246265114e-12
+  },
+  "raw_orthogonality_error_max": 3.535533727436395e-09,
+  "raw_determinant_min": 1.0,
+  "raw_determinant_max": 1.0000000025,
+  "geometry_matrix_vs_preupdate_max": 0.0,
+  "geometry_to_saved_angle_max_rad": 0.0,
+  "scope": "quick numerical screen; not a validation of all motion physics or a confirmed angular-velocity convention",
+  "initialization_matrix_max_change": 0.0
+}

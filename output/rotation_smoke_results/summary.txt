@@ -1,0 +1,13 @@
+MULTIPLE_ADVANCE_DETECTED
+Geometry rotates substantially faster than the reported angular velocity within one physical step.
+
+Physical steps: 21 analyzed / 25 logged; coupling visits/step: 3 (median)
+TIMING WARNING: Excluded step 3327 and every later step after a nonpositive DT; rotation fits use only the earlier valid prefix.
+step_fit_body_assumed: {'gain': 2.996925877838309, 'unit_relative_error': 0.6663248264069394, 'fitted_relative_residual': 0.00043579232712462617}
+step_fit_lab_assumed: {'gain': 2.282479236651745, 'unit_relative_error': 0.776582604986441, 'fitted_relative_residual': 0.6480394563263601}
+per_visit_fit_body_assumed: {'gain': 0.999999980466613, 'unit_relative_error': 1.9913910128425534e-08, 'fitted_relative_residual': 3.874350676927532e-09}
+translation_fit: {'gain': 0.999999999999991, 'unit_relative_error': 2.638698080650649e-13, 'fitted_relative_residual': 2.6372631937811955e-13}
+Raw matrix orthogonality error max: 0.000311229
+Raw determinant range: 1.00024194 to 1.00024562
+
+A gain near the coupling count indicates repeated advancement. A small geometry/saved-state gap may be a stage lag; inspect the log.

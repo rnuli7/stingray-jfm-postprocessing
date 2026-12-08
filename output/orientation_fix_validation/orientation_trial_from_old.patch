@@ -1,0 +1,59 @@
+--- a/FDM_100_IBM.F90
++++ b/FDM_100_IBM.F90
+@@ -4426,7 +4426,7 @@
+ SUBROUTINE IBM_FSI_INTEGRATION(DT,TWOD,MYID)
+ USE IBM_MODULE
+ REAL*8 DT
+-INTEGER TWOD
++INTEGER TWOD, IRIGID, ROT_MENU_SAVED
+ REAL*8  :: GAMM = 0.5
+ REAL*8  :: OMEGA = 0.25
+ INTEGER MYID 
+@@ -4453,6 +4453,19 @@
+     ZC = 0.D0
+ ENDIF
+ 
++! ORIENTATION_TRIAL_FROM_OLD_V1
++! Every coupling trial targets the same physical end time. Advance the free
++! body's orientation from the frozen old-step state BEFORE placing geometry.
++! Preserve the existing explicit angular update and its frame convention.
++ROT_MENU_SAVED = IBODY_MENU
++DO IRIGID = 1, NRIGID
++    IF (FSI(IRIGID).EQ.1) THEN
++        IBODY_MENU = IRIGID
++        CALL IBM_GEO_GET_MATX(DT)
++    ENDIF
++ENDDO
++IBODY_MENU = ROT_MENU_SAVED
++
+ END
+ 
+ 
+--- a/FDM_101_IBM_GEO.F90
++++ b/FDM_101_IBM_GEO.F90
+@@ -4018,7 +4018,10 @@
+ AAZC(IBODY_MENU) = AAZC_S
+ ROT_MATX(:,:,IBODY_MENU) = ROT_MATX_S
+ 
+-CALL IBM_GEO_GET_MATX(DT)
++! ORIENTATION_TRIAL_FROM_OLD_V1: free-body trials were advanced before geometry.
++! Geometry evaluation/commit must not advance a second physical timestep.
++! Keep the existing prescribed-body (FSI /= 1) path unchanged.
++IF (FSI(IBODY_MENU).NE.1) CALL IBM_GEO_GET_MATX(DT)
+ 
+ END
+ 
+@@ -4028,7 +4031,12 @@
+ REAL*8 ROT_MATX_TEMP(3,3)
+ REAL*8 DT
+ 
+-ROT_MATX_TEMP = ROT_MATX(:,:,IBODY_MENU)
++! ORIENTATION_TRIAL_FROM_OLD_V1: each free-body trial starts from R_n.
++IF (FSI(IBODY_MENU).EQ.1) THEN
++    ROT_MATX_TEMP = ROT_MATX_OLD(:,:,IBODY_MENU)
++ELSE
++    ROT_MATX_TEMP = ROT_MATX(:,:,IBODY_MENU)
++ENDIF
+ 
+ ! ROT_MATX(1,:,IBODY_MENU) = ROT_MATX_TEMP(1,:)+                  &
+ !                      (-OMGZ(IBODY_MENU)*DT)*ROT_MATX_TEMP(2,:)+ &

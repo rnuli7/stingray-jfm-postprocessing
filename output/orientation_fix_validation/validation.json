@@ -1,0 +1,82 @@
+{
+  "status": "PASS",
+  "method": "compiled actual extracted FSI/rotation routines; no flow solver run",
+  "solver_root": "/Users/rnuli95/Downloads/Github/rnuli7/fish",
+  "compiler": "/opt/homebrew/bin/gfortran",
+  "source_sha256": {
+    "FDM_100_IBM.F90": "511f8fa44a1da86299a69f772d5ffed33fe0795e00f286b2e2c107e2a0788b39",
+    "FDM_101_IBM_GEO.F90": "9454ea2a4030d4100ccce5d234b44dd95bd18cea164ee2bad338740fbe7618f2"
+  },
+  "results": [
+    {
+      "variant": "original",
+      "coupling_visits": 1,
+      "dt": 0.0001,
+      "vary_trial_acceleration": false,
+      "step_rotation_gain": 0.999999999866727,
+      "translation_gain": 0.9999999999993348,
+      "initialization_matrix_max_change": 1.6506712298247628e-05,
+      "geometry_saved_gap": 1.9999999997574943e-05
+    },
+    {
+      "variant": "original",
+      "coupling_visits": 3,
+      "dt": 0.0001,
+      "vary_trial_acceleration": false,
+      "step_rotation_gain": 2.999999999599181,
+      "translation_gain": 0.9999999999993348,
+      "initialization_matrix_max_change": 1.6506712298247628e-05,
+      "geometry_saved_gap": 1.9999999997702584e-05
+    },
+    {
+      "variant": "fixed",
+      "coupling_visits": 1,
+      "dt": 0.0001,
+      "vary_trial_acceleration": false,
+      "step_rotation_gain": 0.9999999998663526,
+      "translation_gain": 0.9999999999993348,
+      "initialization_matrix_max_change": 0.0,
+      "geometry_saved_gap": 0.0
+    },
+    {
+      "variant": "fixed",
+      "coupling_visits": 2,
+      "dt": 0.0001,
+      "vary_trial_acceleration": false,
+      "step_rotation_gain": 0.9999999998663526,
+      "translation_gain": 0.9999999999993348,
+      "initialization_matrix_max_change": 0.0,
+      "geometry_saved_gap": 0.0
+    },
+    {
+      "variant": "fixed",
+      "coupling_visits": 3,
+      "dt": 0.0001,
+      "vary_trial_acceleration": false,
+      "step_rotation_gain": 0.9999999998663526,
+      "translation_gain": 0.9999999999993348,
+      "initialization_matrix_max_change": 0.0,
+      "geometry_saved_gap": 0.0
+    },
+    {
+      "variant": "fixed",
+      "coupling_visits": 3,
+      "dt": 5e-05,
+      "vary_trial_acceleration": false,
+      "step_rotation_gain": 0.9999999999661614,
+      "translation_gain": 0.9999999999987796,
+      "initialization_matrix_max_change": 0.0,
+      "geometry_saved_gap": 0.0
+    },
+    {
+      "variant": "fixed",
+      "coupling_visits": 3,
+      "dt": 0.0001,
+      "vary_trial_acceleration": true,
+      "step_rotation_gain": 0.9999999998663526,
+      "translation_gain": 0.9999999999993348,
+      "initialization_matrix_max_change": 0.0,
+      "geometry_saved_gap": 0.0
+    }
+  ]
+}

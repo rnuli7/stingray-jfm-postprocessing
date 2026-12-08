@@ -1,0 +1,19 @@
+{
+  "audit_date": "2026-12-07",
+  "archive_case_root": "/p/work/rnuli95/power_fix",
+  "cases": ["inline", "amp", "phase", "freq_v2"],
+  "remote_output_root": "/p/work/rnuli95/jfm_setup_audit_20261207",
+  "pbs_job_id": "397671.barfoot-pbs01",
+  "pbs_account": "ONRDC37792433",
+  "pbs_queue": "standard_lg",
+  "resource_limit": "one big-memory node, two hours",
+  "postprocessing_only": true,
+  "further_remote_execution": "user_only",
+  "job_final_status": "unverified_after_ticket_expiry",
+  "downloaded_surface_frames": {"inline": 9, "amp": 9, "phase": 1, "freq_v2": 0},
+  "solver_branch": "frequency-debug",
+  "solver_commit": "743f2e3a5f685e9d1a15627fbd377b0bb06f053e",
+  "included_fix_commit": "ac4dabd3f3322dd6f3f10f1ff59aec2796be2a8f",
+  "fresh_corrected_run_available": false,
+  "surface_stress_interpretation": "fluid-side offset screening, not native wall shear or first-node y+"
+}

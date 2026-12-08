@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "method": "compiled actual extracted FSI/rotation routines; no flow solver run",
+  "solver_root": "/Users/rnuli95/Downloads/Github/rnuli7/fish",
+  "compiler": "/opt/homebrew/bin/gfortran",
+  "source_sha256": {
+    "FDM_100_IBM.F90": "a163e28fa2bcff8724ced1fca1aa79e28cbf5c6227f65e81fa2f0778fa5b116f",
+    "FDM_101_IBM_GEO.F90": "2740b06d28bab402ab87e5791bfa9a503a1061b0ee27a55c35e4493a3a4c7438"
+  },
+  "results": [
+    {
+      "variant": "fixed",
+      "coupling_visits": 1,
+      "dt": 0.0001,
+      "vary_trial_acceleration": false,
+      "step_rotation_gain": 0.9999999998663526,
+      "translation_gain": 0.9999999999993348,
+      "initialization_matrix_max_change": 0.0,
+      "geometry_saved_gap": 0.0
+    },
+    {
+      "variant": "fixed",
+      "coupling_visits": 2,
+      "dt": 0.0001,
+      "vary_trial_acceleration": false,
+      "step_rotation_gain": 0.9999999998663526,
+      "translation_gain": 0.9999999999993348,
+      "initialization_matrix_max_change": 0.0,
+      "geometry_saved_gap": 0.0
+    },
+    {
+      "variant": "fixed",
+      "coupling_visits": 3,
+      "dt": 0.0001,
+      "vary_trial_acceleration": false,
+      "step_rotation_gain": 0.9999999998663526,
+      "translation_gain": 0.9999999999993348,
+      "initialization_matrix_max_change": 0.0,
+      "geometry_saved_gap": 0.0
+    },
+    {
+      "variant": "fixed",
+      "coupling_visits": 3,
+      "dt": 5e-05,
+      "vary_trial_acceleration": false,
+      "step_rotation_gain": 0.9999999999661614,
+      "translation_gain": 0.9999999999987796,
+      "initialization_matrix_max_change": 0.0,
+      "geometry_saved_gap": 0.0
+    },
+    {
+      "variant": "fixed",
+      "coupling_visits": 3,
+      "dt": 0.0001,
+      "vary_trial_acceleration": true,
+      "step_rotation_gain": 0.9999999998663526,
+      "translation_gain": 0.9999999999993348,
+      "initialization_matrix_max_change": 0.0,
+      "geometry_saved_gap": 0.0
+    }
+  ]
+}

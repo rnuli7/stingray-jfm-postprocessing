@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+#PBS -N stingray_setup_audit
+#PBS -l select=1:ncpus=192:mpiprocs=4:bigmem=1
+#PBS -l walltime=02:00:00
+#PBS -j oe
+
+set -euo pipefail
+REPO_DIR="${REPO_DIR:-${PBS_O_WORKDIR:?}}"
+CASE_ROOT="${CASE_ROOT:-/p/work/rnuli95/power_fix}"
+ENV_PREFIX="${ENV_PREFIX:-$HOME/miniforge3/envs/stingray-h5}"
+OUTPUT_DIR="${OUTPUT_DIR:-/p/work/rnuli95/jfm_setup_audit_20261207}"
+unset PYTHONHOME LD_LIBRARY_PATH HDF5_PLUGIN_PATH
+export PYTHONPATH="$REPO_DIR/src"
+export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+export MPLBACKEND=Agg HDF5_USE_FILE_LOCKING=FALSE
+export MPLCONFIGDIR="${TMPDIR:-/tmp}/jfm-setup-${PBS_JOBID:-$$}"
+mkdir -p "$MPLCONFIGDIR" "$OUTPUT_DIR"
+cd "$REPO_DIR"
+"$ENV_PREFIX/bin/python" scripts/audit_simulation_setup.py \
+  --case-root "$CASE_ROOT" --output-dir "$OUTPUT_DIR"
+"$ENV_PREFIX/bin/python" scripts/audit_simulation_setup.py \
+  --case-root "$CASE_ROOT" --output-dir "$OUTPUT_DIR" --surface

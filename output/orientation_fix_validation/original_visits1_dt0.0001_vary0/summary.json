@@ -1,0 +1,58 @@
+{
+  "status": "INCONCLUSIVE",
+  "reason": "Angular signal or iteration-count separation is insufficient.",
+  "physical_steps": 25,
+  "expected_steps": 25,
+  "summarizer_version": 2,
+  "input_log": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/output/orientation_fix_validation/original_visits1_dt0.0001_vary0/ROTATION_SMOKE.csv",
+  "input_log_sha256": "88f2f29e346e31324933477e2af4f66c78beba3baaad033718aa6edc279c7b16",
+  "logged_physical_steps": 25,
+  "excluded_physical_steps": 0,
+  "excluded_steps": [],
+  "analyzed_step_range": [
+    1,
+    25
+  ],
+  "analyzed_time_range": [
+    0.0,
+    0.0025
+  ],
+  "timing_warning": null,
+  "coupling_visits_min": 1,
+  "coupling_visits_median": 1.0,
+  "coupling_visits_max": 1,
+  "angular_velocity_norm_max": 0.2,
+  "step_fit_body_assumed": {
+    "gain": 0.999999999866727,
+    "unit_relative_error": 1.3380050427858993e-10,
+    "fitted_relative_residual": 1.1871290374999059e-11
+  },
+  "step_fit_lab_assumed": {
+    "gain": 0.9800665777106267,
+    "unit_relative_error": 0.19966683330695492,
+    "fitted_relative_residual": 0.19866933079505486
+  },
+  "best_fitting_reported_frame": "body",
+  "per_visit_fit_body_assumed": {
+    "gain": 0.999999999866727,
+    "unit_relative_error": 1.3380050427858993e-10,
+    "fitted_relative_residual": 1.1871290374999059e-11
+  },
+  "per_visit_fit_lab_assumed": {
+    "gain": 0.9800665777106267,
+    "unit_relative_error": 0.19966683330695492,
+    "fitted_relative_residual": 0.19866933079505486
+  },
+  "translation_fit": {
+    "gain": 0.9999999999993348,
+    "unit_relative_error": 8.663906774102301e-13,
+    "fitted_relative_residual": 5.551115123129475e-13
+  },
+  "raw_orthogonality_error_max": 1.4707821637573789e-08,
+  "raw_determinant_min": 1.0000000004,
+  "raw_determinant_max": 1.0000000104000002,
+  "geometry_matrix_vs_preupdate_max": 0.0,
+  "geometry_to_saved_angle_max_rad": 1.9999999997574943e-05,
+  "scope": "quick numerical screen; not a validation of all motion physics or a confirmed angular-velocity convention",
+  "initialization_matrix_max_change": 1.6506712298247628e-05
+}

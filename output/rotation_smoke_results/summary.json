@@ -1,0 +1,82 @@
+{
+  "status": "MULTIPLE_ADVANCE_DETECTED",
+  "reason": "Geometry rotates substantially faster than the reported angular velocity within one physical step.",
+  "physical_steps": 21,
+  "expected_steps": 25,
+  "summarizer_version": 2,
+  "input_log": "/Users/rnuli95/Downloads/frequency_issue/ROTATION_SMOKE.csv",
+  "input_log_sha256": "e2fd71a444a292923da4ce06648e88d5ad2cf162f06f5927912a5cbc505014fe",
+  "logged_physical_steps": 25,
+  "excluded_physical_steps": 4,
+  "excluded_steps": [
+    {
+      "n": 3327,
+      "t": 1.4799999999999645,
+      "dt": -3.5576699370615946e-09,
+      "reason": "nonpositive_dt"
+    },
+    {
+      "n": 3328,
+      "t": 1.4799999960865275,
+      "dt": -3.913436930767754e-09,
+      "reason": "nonpositive_dt"
+    },
+    {
+      "n": 3329,
+      "t": 1.479999991781747,
+      "dt": -4.30478062384453e-09,
+      "reason": "nonpositive_dt"
+    },
+    {
+      "n": 3330,
+      "t": 1.4799999870464884,
+      "dt": -4.7352586862289835e-09,
+      "reason": "nonpositive_dt"
+    }
+  ],
+  "analyzed_step_range": [
+    3306,
+    3326
+  ],
+  "analyzed_time_range": [
+    1.470000004323893,
+    1.4800000035576344
+  ],
+  "timing_warning": "Excluded step 3327 and every later step after a nonpositive DT; rotation fits use only the earlier valid prefix.",
+  "coupling_visits_min": 3,
+  "coupling_visits_median": 3.0,
+  "coupling_visits_max": 3,
+  "angular_velocity_norm_max": 0.5137895820000066,
+  "step_fit_body_assumed": {
+    "gain": 2.996925877838309,
+    "unit_relative_error": 0.6663248264069394,
+    "fitted_relative_residual": 0.00043579232712462617
+  },
+  "step_fit_lab_assumed": {
+    "gain": 2.282479236651745,
+    "unit_relative_error": 0.776582604986441,
+    "fitted_relative_residual": 0.6480394563263601
+  },
+  "best_fitting_reported_frame": "body",
+  "per_visit_fit_body_assumed": {
+    "gain": 0.999999980466613,
+    "unit_relative_error": 1.9913910128425534e-08,
+    "fitted_relative_residual": 3.874350676927532e-09
+  },
+  "per_visit_fit_lab_assumed": {
+    "gain": 0.7615897026689498,
+    "unit_relative_error": 0.6905219578139193,
+    "fitted_relative_residual": 0.6480594896528818
+  },
+  "translation_fit": {
+    "gain": 0.999999999999991,
+    "unit_relative_error": 2.638698080650649e-13,
+    "fitted_relative_residual": 2.6372631937811955e-13
+  },
+  "raw_orthogonality_error_max": 0.00031122864713523996,
+  "raw_determinant_min": 1.0002419441571744,
+  "raw_determinant_max": 1.000245624947073,
+  "geometry_matrix_vs_preupdate_max": 0.0,
+  "geometry_to_saved_angle_max_rad": 0.0002543076490926029,
+  "scope": "quick numerical screen; not a validation of all motion physics or a confirmed angular-velocity convention"
+}

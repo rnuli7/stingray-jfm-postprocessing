@@ -1,6 +1,17 @@
 # stingray-jfm-postprocessing
 Post processing code repo for the JFM paper.
 
+The December 2026 common-setup audit, corrected-solver motion checks, and
+proposed startup comparison/verification plan are documented in
+[`docs/jfm_setup_audit_2026_12_07.md`](docs/jfm_setup_audit_2026_12_07.md).
+The current agreed next steps are in
+[`docs/rotation_advance_check_plan.md`](docs/rotation_advance_check_plan.md).
+The first check is packaged as a single 25-step frequency restart:
+[`hpc/rotation_smoke/README.md`](hpc/rotation_smoke/README.md).
+The confirmed orientation defect is corrected locally; the user-run
+verification instructions are in
+[`hpc/rotation_smoke/VERIFY_ORIENTATION_FIX.md`](hpc/rotation_smoke/VERIFY_ORIENTATION_FIX.md).
+
 ## Saved-field HDF5 diagnostics
 
 The `stingray-h5-diagnostics` command analyzes saved `V*.H5` fields around the

@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+#PBS -N rotation_smoke
+#PBS -A ONRDC37792433
+#PBS -q standard_lg
+#PBS -l select=@NODES@:ncpus=192:mpiprocs=192
+#PBS -l walltime=00:30:00
+#PBS -j oe
+#PBS -V
+
+# Submit from the prepared output directory, in the SAME module/compiler
+# environment used to build the working flow solver. No module switching.
+set -euo pipefail
+cd "${PBS_O_WORKDIR:?Submit from the prepared test directory}"
+TEST_ROOT="$PWD"
+export OMP_NUM_THREADS=1
+if [[ -e "$TEST_ROOT/run/ROTATION_SMOKE.csv" ]]; then
+    echo 'This test already has a rotation log; prepare a new directory.' >&2
+    exit 1
+fi
+if ! strings "$TEST_ROOT/solver/wave" | grep -F 'ROTATION_SMOKE.csv' > /dev/null; then
+    echo 'Diagnostic logger absent from wave: rebuild the prepared solver first.' >&2
+    exit 1
+fi
+sha256sum "$TEST_ROOT/solver/wave" > "$TEST_ROOT/executable.sha256"
+cd "$TEST_ROOT/run"
+mpiexec -n @RANKS@ "$TEST_ROOT/solver/wave" > solver.log 2>&1
+POST_PYTHON="${POST_PYTHON:-$HOME/miniforge3/envs/stingray-h5/bin/python}"
+if [[ -x "$POST_PYTHON" ]]; then
+    # Keep the flow runtime untouched; isolate HDF5 library settings only for
+    # the numpy/scipy postprocessor, which does not read three-dimensional data.
+    env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH PYTHONNOUSERSITE=1 \
+      "$POST_PYTHON" "$TEST_ROOT/summarize_rotation_smoke.py" \
+      --log "$TEST_ROOT/run/ROTATION_SMOKE.csv" \
+      --manifest "$TEST_ROOT/manifest.json" \
+      --output-dir "$TEST_ROOT/results"
+else
+    echo "Log ready. Run summarize_rotation_smoke.py with a numpy/scipy Python."
+fi

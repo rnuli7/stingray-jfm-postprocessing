@@ -1,0 +1,15 @@
+{
+  "solver_root": "/Users/rnuli95/Downloads/Github/rnuli7/fish",
+  "commit": "743f2e3a5f685e9d1a15627fbd377b0bb06f053e",
+  "source_tokens_verified": true,
+  "rot_matx_old_occurrences": 3,
+  "method": "source-checked algebra, not a coupled-solver runtime test",
+  "fixes_present": [
+    "ac4dabd",
+    "743f2e3"
+  ],
+  "runtime_checks_required": [
+    "surface position derivative versus enforced material-point velocity during ramp",
+    "one physical time step advances orientation once, independent of coupling iteration count"
+  ]
+}

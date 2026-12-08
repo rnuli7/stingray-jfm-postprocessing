@@ -1,0 +1,58 @@
+{
+  "status": "NO_MULTIPLE_ADVANCE_DETECTED",
+  "reason": "The one-step orientation rate approximately matches the reported angular velocity despite multiple coupling visits.",
+  "physical_steps": 25,
+  "expected_steps": 25,
+  "summarizer_version": 2,
+  "input_log": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/output/orientation_fix_validation/applied_source/fixed_visits2_dt0.0001_vary0/ROTATION_SMOKE.csv",
+  "input_log_sha256": "11c98d42cbc28746f6bfe1d8e6ab6dd4f80fb99545ebde8a236f1228d5b49316",
+  "logged_physical_steps": 25,
+  "excluded_physical_steps": 0,
+  "excluded_steps": [],
+  "analyzed_step_range": [
+    1,
+    25
+  ],
+  "analyzed_time_range": [
+    0.0,
+    0.0025
+  ],
+  "timing_warning": null,
+  "coupling_visits_min": 2,
+  "coupling_visits_median": 2.0,
+  "coupling_visits_max": 2,
+  "angular_velocity_norm_max": 0.2,
+  "step_fit_body_assumed": {
+    "gain": 0.9999999998663526,
+    "unit_relative_error": 1.3415826256084166e-10,
+    "fitted_relative_residual": 1.1696696674051501e-11
+  },
+  "step_fit_lab_assumed": {
+    "gain": 0.9800665777102542,
+    "unit_relative_error": 0.19966683330701954,
+    "fitted_relative_residual": 0.19866933079508167
+  },
+  "best_fitting_reported_frame": "body",
+  "per_visit_fit_body_assumed": {
+    "gain": null,
+    "unit_relative_error": null,
+    "fitted_relative_residual": null
+  },
+  "per_visit_fit_lab_assumed": {
+    "gain": null,
+    "unit_relative_error": null,
+    "fitted_relative_residual": null
+  },
+  "translation_fit": {
+    "gain": 0.9999999999993348,
+    "unit_relative_error": 8.663906774102301e-13,
+    "fitted_relative_residual": 5.551115123129475e-13
+  },
+  "raw_orthogonality_error_max": 1.4142136008810291e-08,
+  "raw_determinant_min": 1.0,
+  "raw_determinant_max": 1.0000000100000004,
+  "geometry_matrix_vs_preupdate_max": 0.0,
+  "geometry_to_saved_angle_max_rad": 0.0,
+  "scope": "quick numerical screen; not a validation of all motion physics or a confirmed angular-velocity convention",
+  "initialization_matrix_max_change": 0.0
+}

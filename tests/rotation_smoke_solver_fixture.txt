@@ -1,0 +1,15 @@
+SUBROUTINE FIRST_ROUTINE
+END
+SUBROUTINE FLUID_SOLID_TWO_WAY_COUPLING(x)
+CALL COUPLING_RECORD_OLD_VALUE(x, &
+                               PSI,PSI_OLD,P,P_OLD)
+DO WHILE(RUN)
+        CALL IBM_GEO_UPDATE(ksp,pc,A,x,b, &
+                            T,DT)
+        TIME_IBM_GEO_UPDATE = TIME_IBM_GEO_UPDATE + (MPI_WTIME() - STARTTIME7)
+ENDDO
+
+! Record old value for shell/filament solvers and diffused IB method.
+END
+SUBROUTINE NEXT_ROUTINE
+END
