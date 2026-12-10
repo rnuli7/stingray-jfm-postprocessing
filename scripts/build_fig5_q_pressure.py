@@ -2,10 +2,12 @@
 """Build the JFM Fig 5 state: phase-matched 3D Q=900 topology + pressure body,
 four cases laid out as columns in the common paper body frame.
 
-Portable: point --root at the directory that contains `phase/surfaces/` and
-`component_sections_q900/` (local meeting folder OR the HPC results dir). The
-script rebuilds the identical state against whatever paths you give it, so on
-HPC you regenerate the .pvsm with the cluster paths and open it in the GUI.
+Portable: either point --root at a directory that contains both `phase/surfaces/`
+and `component_sections_q900/` (the merged local download), or give the two
+cluster locations separately with --surface-dir and --q-root. The script rebuilds
+the identical state against whatever paths you give it, so on HPC you regenerate
+the .pvsm with the cluster paths and open it in the GUI. Colour ranges are locked
+(AutomaticRescaleRangeMode = Never) so GUI interaction cannot rescale them.
 
 Paper body frame (matches render_metadata.json):
     x_paper = -x_body_sim,  y_paper = y_body_sim,  z_paper = -z_body_sim
@@ -19,9 +21,11 @@ Typical use:
         --root /Users/rnuli95/Downloads/meeting_2026_11_02/Lauder/results \
         --screenshot fig5_preview.png --save-state fig5_local.pvsm
 
-    # on HPC: regenerate the state with cluster paths, then open fig5_hpc.pvsm in GUI
+    # on HPC (inputs live under two different parents), then open fig5_hpc.pvsm in GUI
     pvpython build_fig5_q_pressure.py \
-        --root /p/work/rnuli95/power_fix/.../results --save-state fig5_hpc.pvsm
+        --surface-dir /p/work/rnuli95/power_fix/flow_surface_loading/startup_asymmetry_study_freq_v2/phase/surfaces \
+        --q-root /p/work/rnuli95/power_fix/flow_vortex_linkage/startup_asymmetry_study_freq_v2/component_sections_q900 \
+        --save-state fig5_hpc.pvsm
 """
 from __future__ import annotations
 
@@ -32,8 +36,12 @@ from pathlib import Path
 def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--root", type=Path, required=True,
+    p.add_argument("--root", type=Path, default=None,
                    help="dir containing phase/surfaces/ and component_sections_q900/")
+    p.add_argument("--surface-dir", type=Path, default=None,
+                   help="dir with <case>_frame_NNNNN.vtk surfaces (default: ROOT/phase/surfaces)")
+    p.add_argument("--q-root", type=Path, default=None,
+                   help="dir with <case>/q_surfaces/*_q900.vtk (default: ROOT/component_sections_q900)")
     p.add_argument("--frame", type=int, default=84,
                    help="frame id = base phase (84=0, 94=1/4, 105=1/2, 115=3/4)")
     p.add_argument("--cases", default="startup_inline,startup_amp,startup_phase,freq_v2",
@@ -57,17 +65,20 @@ def parse_args() -> argparse.Namespace:
     return p.parse_args()
 
 
-def surface_path(root: Path, case: str, frame: int) -> Path:
-    return root / "phase" / "surfaces" / f"{case}_frame_{frame:05d}.vtk"
+def surface_path(surface_dir: Path, case: str, frame: int) -> Path:
+    return surface_dir / f"{case}_frame_{frame:05d}.vtk"
 
 
-def qsurface_path(root: Path, case: str, frame: int) -> Path:
-    return (root / "component_sections_q900" / case / "q_surfaces"
-            / f"{case}_frame_{frame:05d}_q900.vtk")
+def qsurface_path(q_root: Path, case: str, frame: int) -> Path:
+    return q_root / case / "q_surfaces" / f"{case}_frame_{frame:05d}_q900.vtk"
 
 
 def main() -> None:
     args = parse_args()
+    if args.root is None and (args.surface_dir is None or args.q_root is None):
+        raise SystemExit("Give --root, or both --surface-dir and --q-root.")
+    surface_dir = args.surface_dir or args.root / "phase" / "surfaces"
+    q_root = args.q_root or args.root / "component_sections_q900"
     cases = [c.strip() for c in args.cases.split(",") if c.strip()]
     labels = [s.strip() for s in args.labels.split(",")]
     if len(labels) != len(cases):
@@ -76,8 +87,8 @@ def main() -> None:
     # Validate inputs up front with a clear message.
     missing = []
     for c in cases:
-        for pth in (surface_path(args.root, c, args.frame),
-                    qsurface_path(args.root, c, args.frame)):
+        for pth in (surface_path(surface_dir, c, args.frame),
+                    qsurface_path(q_root, c, args.frame)):
             if not pth.exists():
                 missing.append(str(pth))
     if missing:
@@ -107,7 +118,7 @@ def main() -> None:
         dz = i * args.column_spacing
 
         # ---- pressure-coloured body surface, remapped to paper frame + column shift
-        surf = LegacyVTKReader(FileNames=[str(surface_path(args.root, case, args.frame))])
+        surf = LegacyVTKReader(FileNames=[str(surface_path(surface_dir, case, args.frame))])
         surf_pt = CellDatatoPointData(Input=surf)  # cell -> point for coord results + coloring
         surf_calc = Calculator(Input=surf_pt)
         surf_calc.AttributeType = "Point Data"
@@ -121,13 +132,14 @@ def main() -> None:
         ColorBy(sdisp, ("POINTS", "pressure_gauge"))
         plut = GetColorTransferFunction("pressure_gauge")
         plut.ApplyPreset("Cool to Warm", True)
+        plut.AutomaticRescaleRangeMode = "Never"   # keep the frozen limits in the GUI
         plut.RescaleTransferFunction(-P, P)
         GetOpacityTransferFunction("pressure_gauge").RescaleTransferFunction(-P, P)
         if i == 0:
             first_sdisp = sdisp
 
         # ---- translucent Q=900 isosurface, remapped to paper frame + same shift
-        q = LegacyVTKReader(FileNames=[str(qsurface_path(args.root, case, args.frame))])
+        q = LegacyVTKReader(FileNames=[str(qsurface_path(q_root, case, args.frame))])
         q_calc = Calculator(Input=q)
         q_calc.AttributeType = "Point Data"
         q_calc.CoordinateResults = 1
@@ -139,6 +151,7 @@ def main() -> None:
         ColorBy(qdisp, ("POINTS", args.q_color))
         qlut = GetColorTransferFunction(args.q_color)
         qlut.ApplyPreset("Cool to Warm", True)
+        qlut.AutomaticRescaleRangeMode = "Never"   # keep the frozen limits in the GUI
         if args.q_color == "omega_magnitude":
             qlut.RescaleTransferFunction(0.0, W)
         else:
