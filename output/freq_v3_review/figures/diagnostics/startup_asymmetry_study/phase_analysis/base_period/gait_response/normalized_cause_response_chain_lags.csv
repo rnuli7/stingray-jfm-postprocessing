@@ -1,0 +1,17 @@
+case_id,cycle_index,driver,driver_symbol,response,response_symbol,phase_lag_response_from_driver,correlation_at_reported_lag,maximum_absolute_correlation,driver_relative_amplitude,driver_valid,response_relative_amplitude,response_valid,correlation_valid
+startup_inline,5,q_te_minus,\widehat{Q}_{\mathrm{TE}}^-,net_lateral_force_signed,\widehat{F}_{\mathrm{man}}^s,,,,0.0024383588827452847,False,0.033641599049073566,False,False
+startup_inline,5,net_lateral_force_signed,\widehat{F}_{\mathrm{man}}^s,yaw_moment_signed,\widehat{M}_y^s,,,,0.033641599049073566,False,0.04400210299160998,False,False
+startup_inline,5,yaw_moment_signed,\widehat{M}_y^s,yaw_angular_accel_maneuver,\widehat{\alpha}_y^+,,,,0.04400210299160998,False,0.03534213805148561,False,False
+startup_inline,5,yaw_angular_accel_maneuver,\widehat{\alpha}_y^+,yaw_rate_maneuver,\widehat{\omega}_y',,,,0.03534213805148561,False,0.0317416735237971,False,False
+startup_phase,5,q_te_minus,\widehat{Q}_{\mathrm{TE}}^-,net_lateral_force_signed,\widehat{F}_{\mathrm{man}}^s,-0.125,-0.9126797313386312,0.9126797313386312,0.9559519921873071,True,0.25406342112361263,True,True
+startup_phase,5,net_lateral_force_signed,\widehat{F}_{\mathrm{man}}^s,yaw_moment_signed,\widehat{M}_y^s,0.40625,-0.9544136010195636,0.9544136010195636,0.25406342112361263,True,0.7429713330710401,True,True
+startup_phase,5,yaw_moment_signed,\widehat{M}_y^s,yaw_angular_accel_maneuver,\widehat{\alpha}_y^+,0.0,0.9641588629234916,0.9641588629234916,0.7429713330710401,True,0.426401114709872,True,True
+startup_phase,5,yaw_angular_accel_maneuver,\widehat{\alpha}_y^+,yaw_rate_maneuver,\widehat{\omega}_y',0.125,0.9831007585081111,0.9831007585081111,0.426401114709872,True,0.22254860260159487,True,True
+startup_amp,5,q_te_minus,\widehat{Q}_{\mathrm{TE}}^-,net_lateral_force_signed,\widehat{F}_{\mathrm{man}}^s,0.3125,0.9189980334920844,0.9189980334920844,0.21199332936912016,True,0.6139047502998464,True,True
+startup_amp,5,net_lateral_force_signed,\widehat{F}_{\mathrm{man}}^s,yaw_moment_signed,\widehat{M}_y^s,0.4375,0.321309930509378,0.321309930509378,0.6139047502998464,True,1.0,True,True
+startup_amp,5,yaw_moment_signed,\widehat{M}_y^s,yaw_angular_accel_maneuver,\widehat{\alpha}_y^+,0.09375,0.973024077659923,0.973024077659923,1.0,True,1.0,True,True
+startup_amp,5,yaw_angular_accel_maneuver,\widehat{\alpha}_y^+,yaw_rate_maneuver,\widehat{\omega}_y',-0.25,-0.9720306616741705,0.9720306616741705,1.0,True,1.0,True,True
+freq_v3,5,q_te_minus,\widehat{Q}_{\mathrm{TE}}^-,net_lateral_force_signed,\widehat{F}_{\mathrm{man}}^s,0.4375,0.6800105067919413,0.6800105067919413,1.0,True,1.0,True,True
+freq_v3,5,net_lateral_force_signed,\widehat{F}_{\mathrm{man}}^s,yaw_moment_signed,\widehat{M}_y^s,-0.46875,-0.8862953434430612,0.8862953434430612,1.0,True,0.6096812671293905,True,True
+freq_v3,5,yaw_moment_signed,\widehat{M}_y^s,yaw_angular_accel_maneuver,\widehat{\alpha}_y^+,-0.25,-0.7009954626086942,0.7009954626086942,0.6096812671293905,True,0.32173777282248484,True,True
+freq_v3,5,yaw_angular_accel_maneuver,\widehat{\alpha}_y^+,yaw_rate_maneuver,\widehat{\omega}_y',-0.125,-0.6578845822620718,0.6578845822620718,0.32173777282248484,True,0.17002730257396534,True,True

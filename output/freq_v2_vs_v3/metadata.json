@@ -1,0 +1,29 @@
+{
+  "cases": [
+    "freq_v2",
+    "freq_v3"
+  ],
+  "common_end_time": 2.006521895,
+  "base_period": 0.4192872117400419,
+  "windows": {
+    "common_post_startup": [
+      0.4192872117400419,
+      2.006521895
+    ],
+    "pre_onset": [
+      0.8,
+      1.3
+    ],
+    "post_onset_common": [
+      1.4,
+      2.006521895
+    ],
+    "last_common_full_cycle": [
+      1.2578616352201257,
+      1.6771488469601676
+    ]
+  },
+  "power_despiking": false,
+  "case_filters": false,
+  "endpoint_is_matched": true
+}

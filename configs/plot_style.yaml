@@ -180,6 +180,13 @@ style:
       linewidth: 0.6
       label: "Frequency v2"
 
+    freq_v3:
+      color: "#5F5687"
+      linestyle: "-"
+      marker: "D"
+      linewidth: 0.6
+      label: "Frequency"
+
     ctrl_inline:
       color: "#A7945A"
       linestyle: "-"

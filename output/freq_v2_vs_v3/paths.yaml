@@ -1,0 +1,12 @@
+paths:
+  data_root: /Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/output/freq_v2_vs_v3
+  figures_root: /Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/output/freq_v2_vs_v3/figures
+  processed_root: /Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/output/freq_v2_vs_v3/processed
+  raw_root: /Users/rnuli95/Downloads/JFM-paper/stingray-jfm-data/raw
+  sample_data_root: /Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/sample_data
+  tecplot_exports_root: /Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/output/freq_v2_vs_v3/tecplot_exports
+project:
+  name: stingray-jfm-postprocessing
+runtime:
+  default_workers: 4
+  full_h5_available: false

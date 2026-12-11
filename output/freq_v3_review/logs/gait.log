@@ -1,0 +1,40 @@
+study:      startup_asymmetry_study
+cases:      ['startup_inline', 'startup_phase', 'startup_amp', 'freq_v3']
+geometry:   /Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/output/simulation_setup_audit/archive_inputs/freq_v2/geom/fish.UCD
+output_dir: /Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/output/freq_v3_review/figures/diagnostics/startup_asymmetry_study/gait_kinematics
+  saved: /Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/output/freq_v3_review/figures/diagnostics/startup_asymmetry_study/gait_kinematics/gait_geometry_summary.csv
+  saved: /Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/output/freq_v3_review/figures/diagnostics/startup_asymmetry_study/gait_kinematics/gait_trailing_edge_geometry.csv
+  saved: /Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/output/freq_v3_review/figures/diagnostics/startup_asymmetry_study/gait_kinematics/gait_surface_phase_metrics.csv
+  saved: /Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/output/freq_v3_review/figures/diagnostics/startup_asymmetry_study/gait_kinematics/gait_trailing_edge_phase_metrics.csv
+  saved: /Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/output/freq_v3_review/figures/diagnostics/startup_asymmetry_study/gait_kinematics/gait_trailing_edge_phase_field.csv
+  saved: /Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/output/freq_v3_review/figures/diagnostics/startup_asymmetry_study/gait_kinematics/gait_phase_landmarks.csv
+  saved: /Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/output/freq_v3_review/figures/diagnostics/startup_asymmetry_study/gait_kinematics/gait_startup_ramp.csv
+  saved: /Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/output/freq_v3_review/figures/diagnostics/startup_asymmetry_study/gait_kinematics/gait_startup_ramp.pdf
+  saved: /Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/output/freq_v3_review/figures/diagnostics/startup_asymmetry_study/gait_kinematics/gait_startup_ramp.png
+  saved: /Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/output/freq_v3_review/figures/diagnostics/startup_asymmetry_study/gait_kinematics/gait_geometry_amplitude_envelope.pdf
+  saved: /Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/output/freq_v3_review/figures/diagnostics/startup_asymmetry_study/gait_kinematics/gait_geometry_amplitude_envelope.png
+  saved: /Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/output/freq_v3_review/figures/diagnostics/startup_asymmetry_study/gait_kinematics/gait_surface_phase_metrics.pdf
+  saved: /Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/output/freq_v3_review/figures/diagnostics/startup_asymmetry_study/gait_kinematics/gait_surface_phase_metrics.png
+  saved: /Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/output/freq_v3_review/figures/diagnostics/startup_asymmetry_study/gait_kinematics/gait_trailing_edge_phase_metrics.pdf
+  saved: /Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/output/freq_v3_review/figures/diagnostics/startup_asymmetry_study/gait_kinematics/gait_trailing_edge_phase_metrics.png
+  saved: /Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/output/freq_v3_review/figures/diagnostics/startup_asymmetry_study/gait_kinematics/gait_surface_fields_startup_inline.pdf
+  saved: /Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/output/freq_v3_review/figures/diagnostics/startup_asymmetry_study/gait_kinematics/gait_surface_fields_startup_inline.png
+  saved: /Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/output/freq_v3_review/figures/diagnostics/startup_asymmetry_study/gait_kinematics/gait_trailing_edge_profiles_startup_inline.pdf
+  saved: /Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/output/freq_v3_review/figures/diagnostics/startup_asymmetry_study/gait_kinematics/gait_trailing_edge_profiles_startup_inline.png
+  saved: /Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/output/freq_v3_review/figures/diagnostics/startup_asymmetry_study/gait_kinematics/gait_surface_fields_startup_phase.pdf
+  saved: /Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/output/freq_v3_review/figures/diagnostics/startup_asymmetry_study/gait_kinematics/gait_surface_fields_startup_phase.png
+  saved: /Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/output/freq_v3_review/figures/diagnostics/startup_asymmetry_study/gait_kinematics/gait_trailing_edge_profiles_startup_phase.pdf
+  saved: /Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/output/freq_v3_review/figures/diagnostics/startup_asymmetry_study/gait_kinematics/gait_trailing_edge_profiles_startup_phase.png
+  saved: /Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/output/freq_v3_review/figures/diagnostics/startup_asymmetry_study/gait_kinematics/gait_surface_fields_startup_amp.pdf
+  saved: /Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/output/freq_v3_review/figures/diagnostics/startup_asymmetry_study/gait_kinematics/gait_surface_fields_startup_amp.png
+  saved: /Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/output/freq_v3_review/figures/diagnostics/startup_asymmetry_study/gait_kinematics/gait_trailing_edge_profiles_startup_amp.pdf
+  saved: /Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/output/freq_v3_review/figures/diagnostics/startup_asymmetry_study/gait_kinematics/gait_trailing_edge_profiles_startup_amp.png
+  saved: /Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/output/freq_v3_review/figures/diagnostics/startup_asymmetry_study/gait_kinematics/gait_surface_fields_freq_v3.pdf
+  saved: /Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/output/freq_v3_review/figures/diagnostics/startup_asymmetry_study/gait_kinematics/gait_surface_fields_freq_v3.png
+  saved: /Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/output/freq_v3_review/figures/diagnostics/startup_asymmetry_study/gait_kinematics/gait_trailing_edge_profiles_freq_v3.pdf
+  saved: /Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/output/freq_v3_review/figures/diagnostics/startup_asymmetry_study/gait_kinematics/gait_trailing_edge_profiles_freq_v3.png
+  saved: /Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/output/freq_v3_review/figures/diagnostics/startup_asymmetry_study/gait_kinematics/frequency_supercycle_trailing_edge_field.csv
+  saved: /Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/output/freq_v3_review/figures/diagnostics/startup_asymmetry_study/gait_kinematics/frequency_supercycle_trailing_edge_metrics.csv
+  saved: /Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/output/freq_v3_review/figures/diagnostics/startup_asymmetry_study/gait_kinematics/frequency_supercycle_trailing_edge.pdf
+  saved: /Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/output/freq_v3_review/figures/diagnostics/startup_asymmetry_study/gait_kinematics/frequency_supercycle_trailing_edge.png
+Prescribed-gait plotting completed.

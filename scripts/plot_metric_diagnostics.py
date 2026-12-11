@@ -148,6 +148,17 @@ ALL_CATEGORIES = [
 
 OPTIONAL_CATEGORIES = ["stability", "phase", "legacy", "frames"]
 
+
+def expand_categories(categories: list[str]) -> list[str]:
+    """Expand 'all' without dropping explicitly requested optional plots."""
+    expanded = []
+    for category in categories:
+        for name in ALL_CATEGORIES if category == "all" else [category]:
+            if name not in expanded:
+                expanded.append(name)
+    return expanded
+
+
 DEFAULT_ZOOM_START_CYCLE = 8.0
 DEFAULT_ZOOM_END_CYCLE = 14.0
 
@@ -1960,10 +1971,7 @@ def run_diagnostics(
     )
     print(f"categories:   {args.categories}")
 
-    categories = args.categories
-
-    if "all" in categories:
-        categories = ALL_CATEGORIES
+    categories = expand_categories(args.categories)
 
     legacy_bundles: dict[str, dict[str, pd.DataFrame]] | None = None
     phase_bundles: dict[str, dict[str, pd.DataFrame]] | None = None

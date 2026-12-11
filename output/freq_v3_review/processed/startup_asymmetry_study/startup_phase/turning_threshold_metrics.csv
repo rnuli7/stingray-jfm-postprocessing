@@ -1,0 +1,5 @@
+threshold_deg,threshold_rad,reached,time_at_threshold,cycle_at_threshold,advance_at_threshold,transfer_at_threshold,path_length_horizontal_at_threshold,path_length_total_at_threshold,drift_angle_maneuver_deg_at_threshold,U_forward_at_threshold,U_horizontal_at_threshold,yaw_rate_maneuver_at_threshold,turning_radius_curvature_at_threshold,turning_radius_yaw_rate_at_threshold
+5.0,0.08726646259971647,False,,,,,,,,,,,,
+10.0,0.17453292519943295,False,,,,,,,,,,,,
+20.0,0.3490658503988659,False,,,,,,,,,,,,
+30.0,0.5235987755982988,False,,,,,,,,,,,,

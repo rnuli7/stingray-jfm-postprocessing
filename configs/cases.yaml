@@ -285,6 +285,40 @@ cases:
         a transition interval and exclude t >= 1.40 from physical
         interpretation until the frequency instability is corrected.
 
+  freq_v3:
+    study: "startup_asymmetry_study"
+    label: "Frequency"
+    short_label: "Frequency"
+    description: >
+      Corrected frequency-modulation rerun (X7, X8, F9 and F11 fixes).
+      Explicitly selected for diagnostic review; existing startup controls
+      were generated with the older solver and are not corrected controls.
+    case_type: "diagnostic"
+    is_baseline: false
+    raw_dir: "startup_asymmetry_study/freq_v3"
+    processed_dir: "startup_asymmetry_study/freq_v3"
+    color_key: "asym_freq"
+    line_style: "-"
+    marker: "D"
+    plot_order: 6
+
+    prescribed_gait:
+      swim_mode: 4
+
+    phase_analysis:
+      modified_fin: "left_pec"
+      frequency_ratio_to_base: 1.2
+      phase_offset_cycles: 0.0
+      definition: >
+        The left fin undulates 20 percent faster than the right/base fin.
+        The joint gait repeats after 5 base periods or 6 left-fin periods.
+
+    # Do not inherit the old frequency record's artifact cutoff or filters.
+    solver_provenance:
+      build_record: "BUILD.txt"
+      corrected_features: ["X7", "X8", "F9", "F11"]
+      comparison_status: "diagnostic; controls use the older solver"
+
   # ------------------------------------------------------------
   # Control-surface study
   # ------------------------------------------------------------

@@ -264,6 +264,7 @@ def process_power_data(
     duplicate_policy: str,
     input_power_mode: str,
     required: bool,
+    clean_outliers: bool = True,
 ) -> tuple[dict[str, pd.DataFrame], pd.DataFrame | None]:
     """
     Read, transform, augment, and save power-family data.
@@ -286,6 +287,7 @@ def process_power_data(
     transformed = add_power_metrics_to_family(
         transformed,
         input_power_mode=input_power_mode,
+        clean_outliers=clean_outliers,
     )
 
     for source, df in transformed.items():
@@ -510,6 +512,7 @@ def process_one_case(
             duplicate_policy=args.duplicate_policy,
             input_power_mode=args.input_power_mode,
             required=args.require_power,
+            clean_outliers=not args.disable_power_cleaning,
         )
     except Exception as exc:
         if args.strict:
@@ -773,6 +776,12 @@ def parse_args() -> argparse.Namespace:
         default="abs",
         choices=["abs", "positive", "negative_magnitude", "signed"],
         help="Definition of input power used for energy/cost metrics.",
+    )
+
+    parser.add_argument(
+        "--disable-power-cleaning",
+        action="store_true",
+        help="Retain raw power components without the default one-sided Hampel despiking.",
     )
 
     parser.add_argument(

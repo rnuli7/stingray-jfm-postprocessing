@@ -1,0 +1,4 @@
+quantity,definition,interpretation
+d_te_plus/minus,0.5*(arc_mean(d_left) +/- arc_mean(d_right))/L,combined/imbalanced signed trailing-edge displacement
+v_te_plus/minus,0.5*(arc_mean(v_left) +/- arc_mean(v_right)),combined/imbalanced signed trailing-edge velocity
+q_te_plus/minus,0.5*(arc_mean(v_left^2) +/- arc_mean(v_right^2)),combined/imbalanced trailing-edge kinematic activity

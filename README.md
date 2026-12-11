@@ -12,6 +12,29 @@ The confirmed orientation defect is corrected locally; the user-run
 verification instructions are in
 [`hpc/rotation_smoke/VERIFY_ORIENTATION_FIX.md`](hpc/rotation_smoke/VERIFY_ORIENTATION_FIX.md).
 
+## Corrected Frequency Review
+
+Generate the complete startup TXT/gait plot suite with `freq_v3` replacing
+the older frequency record in an isolated diagnostic comparison:
+
+```bash
+PYTHONPATH=src python3 scripts/review_freq_v3.py --paths configs/paths.local.yaml
+```
+
+Browse `output/freq_v3_review/index.html`. Full histories, completed-cycle
+comparisons, phase/beat analysis, gait linkage, and progressive frames are
+included; `--skip-frames` omits only the frame sequences. No old frequency
+cutoff or anomaly filter is inherited. Existing processed data and manuscript
+figures remain unchanged. Inline, Amplitude, and Phase still use the older
+solver, so this is a trend review, not a corrected four-case manuscript dataset.
+New flow-field figures require the corresponding H5 and rigid restart files.
+
+The review disables both plot-level filters and the processor's separate
+power-despiking step (`process_txt_metrics.py --disable-power-cleaning`). For
+an unfiltered previous/corrected frequency comparison, including solver-step
+collapse checks, run `PYTHONPATH=src python3 scripts/compare_frequency_runs.py`.
+Results are isolated under `output/freq_v2_vs_v3/`.
+
 ## Saved-field HDF5 diagnostics
 
 The `stingray-h5-diagnostics` command analyzes saved `V*.H5` fields around the

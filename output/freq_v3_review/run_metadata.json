@@ -1,0 +1,262 @@
+{
+  "cases": [
+    "startup_inline",
+    "startup_phase",
+    "startup_amp",
+    "freq_v3"
+  ],
+  "base_period": 0.4192872117400419,
+  "common_completed_cycle_end": 6,
+  "history_end_times": {
+    "startup_inline": 2.768754249,
+    "startup_phase": 2.828669944,
+    "startup_amp": 2.76256079,
+    "freq_v3": 2.800000005
+  },
+  "temporary_filters": false,
+  "power_despiking": false,
+  "old_frequency_cutoff_inherited": false,
+  "plot_command": [
+    "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3",
+    "scripts/plot_metric_diagnostics.py",
+    "--paths",
+    "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/output/freq_v3_review/paths.yaml",
+    "--config-dir",
+    "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/configs",
+    "--study",
+    "startup_asymmetry_study",
+    "--cases",
+    "startup_inline",
+    "startup_phase",
+    "startup_amp",
+    "freq_v3",
+    "--include-temporarily-excluded",
+    "--categories",
+    "all",
+    "stability",
+    "legacy",
+    "phase",
+    "--start-cycle",
+    "0",
+    "--cycle-average-start-cycle",
+    "1",
+    "--cycle-average-end-cycle",
+    "6",
+    "--phase-start-cycle",
+    "0",
+    "--phase-end-cycle",
+    "6",
+    "--phase-profile-start-cycle",
+    "1",
+    "--gait-geometry",
+    "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/output/simulation_setup_audit/archive_inputs/freq_v2/geom/fish.UCD",
+    "--zoom-start-cycle",
+    "3",
+    "--zoom-end-cycle",
+    "6",
+    "--frame-step-time",
+    "0.02",
+    "--frame-end-time",
+    "2.76256079",
+    "--disable-temporary-filters",
+    "--strict",
+    "--show-traceback"
+  ],
+  "geometry": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-postprocessing/output/simulation_setup_audit/archive_inputs/freq_v2/geom/fish.UCD",
+  "geometry_is_archived_reference": true,
+  "build_record": "built from: commit aed6d30 Free-body rotation: omega as a lab vector, locks about the body axes (fix B) (2026-12-07 23:20:47 -0600)\nbuild dir: /p/work2/rnuli95/rerun_fixed/fish_x7x8\nfixes: X7, X8, rotation (F9), frame (F11)\nwave sha256: 3d3212b2522598aababedb01ec92138373aac8b99a323210317d62772e2d86f8\n",
+  "input_files": [
+    {
+      "case": "startup_inline",
+      "path": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-data/raw/startup_asymmetry_study/startup_inline/FORCE1.TXT",
+      "size": 3214465,
+      "sha256": "4eb406432c17c42414118c6e580ece21a5a390fb73117c6b643505bebcdcf76b"
+    },
+    {
+      "case": "startup_inline",
+      "path": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-data/raw/startup_asymmetry_study/startup_inline/RIGHT_PEC_F.TXT",
+      "size": 3214465,
+      "sha256": "f4a8c0b0828a4902a5cdc077123db735a35f0b61b5389115398b17ea037fe8fc"
+    },
+    {
+      "case": "startup_inline",
+      "path": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-data/raw/startup_asymmetry_study/startup_inline/LEFT_PEC_F.TXT",
+      "size": 3214465,
+      "sha256": "0f732bc1a631b75cb2725d86fdd2e081cd04c32860329a7d81cf46d1b06a0f37"
+    },
+    {
+      "case": "startup_inline",
+      "path": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-data/raw/startup_asymmetry_study/startup_inline/POWER1.TXT",
+      "size": 1719365,
+      "sha256": "4f9d13740d600e3bdc674743e4577f75756f650e7d3497c7f79ba09dd48b5015"
+    },
+    {
+      "case": "startup_inline",
+      "path": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-data/raw/startup_asymmetry_study/startup_inline/POWER1_LEFT.TXT",
+      "size": 1719365,
+      "sha256": "ff675c6905f556c9a0ee9bf5054047315aab329dea4bbf55c0edc9102e658515"
+    },
+    {
+      "case": "startup_inline",
+      "path": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-data/raw/startup_asymmetry_study/startup_inline/POWER1_RIGHT.TXT",
+      "size": 1719365,
+      "sha256": "5b7808863a86b4afdd1872fd3eb83772b67c7e3e50cb76df511a18684898dc50"
+    },
+    {
+      "case": "startup_inline",
+      "path": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-data/raw/startup_asymmetry_study/startup_inline/MOMENT1.TXT",
+      "size": 1330639,
+      "sha256": "411a6c918b3d60a449ac9a411047b6e112a4d748cb6791b21c6dad40f92fe077"
+    },
+    {
+      "case": "startup_inline",
+      "path": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-data/raw/startup_asymmetry_study/startup_inline/KINEMATICS.TXT",
+      "size": 1520120,
+      "sha256": "50da91c42575e2fcee096093fd437ba64154f6fc1135d2de593b514c8f0b060c"
+    },
+    {
+      "case": "startup_phase",
+      "path": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-data/raw/startup_asymmetry_study/startup_phase/FORCE1.TXT",
+      "size": 3438280,
+      "sha256": "a42e7fba9130648fbe9695e077e2cdaa12a96bb13e441fa20075b865222463cb"
+    },
+    {
+      "case": "startup_phase",
+      "path": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-data/raw/startup_asymmetry_study/startup_phase/RIGHT_PEC_F.TXT",
+      "size": 3438280,
+      "sha256": "cd06080ba1ab91c6892c0a5f5187eec55c3f2a84e4d8dc1c4c36b9157a0c4bec"
+    },
+    {
+      "case": "startup_phase",
+      "path": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-data/raw/startup_asymmetry_study/startup_phase/LEFT_PEC_F.TXT",
+      "size": 3438280,
+      "sha256": "cfd4acc95a6b60949fc8ed604e430cf80b5502764e91eebfbe7e0074443cecc8"
+    },
+    {
+      "case": "startup_phase",
+      "path": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-data/raw/startup_asymmetry_study/startup_phase/POWER1.TXT",
+      "size": 1839080,
+      "sha256": "9ec6b7483b82f118a97cf5137efa0e121919ccf13d2641addf8dcfd272353f8b"
+    },
+    {
+      "case": "startup_phase",
+      "path": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-data/raw/startup_asymmetry_study/startup_phase/POWER1_LEFT.TXT",
+      "size": 1839080,
+      "sha256": "b964ad4bcb3d1a8a6b445e03b8108fde79dd5f1b4f92a1d93f92df63cb8b3531"
+    },
+    {
+      "case": "startup_phase",
+      "path": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-data/raw/startup_asymmetry_study/startup_phase/POWER1_RIGHT.TXT",
+      "size": 1839080,
+      "sha256": "c51ddea89fbae1a804f13fdfc58d53e6fc75dd6169dc51dda046ce53efa3cfb5"
+    },
+    {
+      "case": "startup_phase",
+      "path": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-data/raw/startup_asymmetry_study/startup_phase/MOMENT1.TXT",
+      "size": 1423288,
+      "sha256": "1c7f14fafc0a8c09638f7e75f7b956e01ffdd0b2c7e4460d866a22c44db06743"
+    },
+    {
+      "case": "startup_phase",
+      "path": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-data/raw/startup_asymmetry_study/startup_phase/KINEMATICS.TXT",
+      "size": 1625955,
+      "sha256": "d251d965d9c21325d6cb44d84c471bbe7d776b5df38bdff7f0cb9023918e08e6"
+    },
+    {
+      "case": "startup_amp",
+      "path": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-data/raw/startup_asymmetry_study/startup_amp/FORCE1.TXT",
+      "size": 3814315,
+      "sha256": "f5bc00fe676764dd0aee9869cab8e42f4c6f9b0133f27b2af445524b0ac6b75d"
+    },
+    {
+      "case": "startup_amp",
+      "path": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-data/raw/startup_asymmetry_study/startup_amp/RIGHT_PEC_F.TXT",
+      "size": 3814315,
+      "sha256": "e4889503bc6c3ece60b8a284a17b14fd31c00eb9f414f2717de01cd627c2c2da"
+    },
+    {
+      "case": "startup_amp",
+      "path": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-data/raw/startup_asymmetry_study/startup_amp/LEFT_PEC_F.TXT",
+      "size": 3814315,
+      "sha256": "832f4d338ec3550be847b6c9a31614664b9c9d70c3aee8c1a9f012017c55a26a"
+    },
+    {
+      "case": "startup_amp",
+      "path": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-data/raw/startup_asymmetry_study/startup_amp/POWER1.TXT",
+      "size": 2040215,
+      "sha256": "345a93f46ed5b8785f98435e577525dbc252783e5f384b22dfc0f463bdcfe9a5"
+    },
+    {
+      "case": "startup_amp",
+      "path": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-data/raw/startup_asymmetry_study/startup_amp/POWER1_LEFT.TXT",
+      "size": 2040215,
+      "sha256": "1a2681294568b6448f3940e2d57095bc0a917ca127d98595478442dd2cf569bb"
+    },
+    {
+      "case": "startup_amp",
+      "path": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-data/raw/startup_asymmetry_study/startup_amp/POWER1_RIGHT.TXT",
+      "size": 2040215,
+      "sha256": "3b5290c6ee72e74df0b18354e5f598dc854ecb6c64cdf2c9daa0cfe56a2cdd33"
+    },
+    {
+      "case": "startup_amp",
+      "path": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-data/raw/startup_asymmetry_study/startup_amp/MOMENT1.TXT",
+      "size": 1578949,
+      "sha256": "f782f974068b28c5cd8ef16544383c38730c079f2de331c62c66110c4842c408"
+    },
+    {
+      "case": "startup_amp",
+      "path": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-data/raw/startup_asymmetry_study/startup_amp/KINEMATICS.TXT",
+      "size": 1803770,
+      "sha256": "7f596a005ca70c11214308eea5a902cfeaa53684356f95d7af7b3cd02d2c2fb2"
+    },
+    {
+      "case": "freq_v3",
+      "path": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-data/raw/startup_asymmetry_study/freq_v3/FORCE1.TXT",
+      "size": 3706385,
+      "sha256": "de871db1832091a866480cc1f822bc2f676f81d44b071c55928c18e59941da3a"
+    },
+    {
+      "case": "freq_v3",
+      "path": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-data/raw/startup_asymmetry_study/freq_v3/RIGHT_PEC_F.TXT",
+      "size": 3706385,
+      "sha256": "115b7e857ed7cb95d2fa3d960229b9f0ceabdb2161e290e5984f3e0075b76308"
+    },
+    {
+      "case": "freq_v3",
+      "path": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-data/raw/startup_asymmetry_study/freq_v3/LEFT_PEC_F.TXT",
+      "size": 3706385,
+      "sha256": "7fdc24a52ff76ac5cff0734d55fb2f37d9b25aac6da275ef77425b97df54d4fb"
+    },
+    {
+      "case": "freq_v3",
+      "path": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-data/raw/startup_asymmetry_study/freq_v3/POWER1.TXT",
+      "size": 1982485,
+      "sha256": "66bfcdb2113de2e9f67b2fa677b2e9c9668be1917eb571f391342528b702b460"
+    },
+    {
+      "case": "freq_v3",
+      "path": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-data/raw/startup_asymmetry_study/freq_v3/POWER1_LEFT.TXT",
+      "size": 1982485,
+      "sha256": "4bf58d8af5706bb718b86cbda72ce65091143eb1e38bd86e5398313104be150f"
+    },
+    {
+      "case": "freq_v3",
+      "path": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-data/raw/startup_asymmetry_study/freq_v3/POWER1_RIGHT.TXT",
+      "size": 1982485,
+      "sha256": "a155bc91106557337b0b52f2b40b04764f100b7067e88cd883544209294b6db4"
+    },
+    {
+      "case": "freq_v3",
+      "path": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-data/raw/startup_asymmetry_study/freq_v3/MOMENT1.TXT",
+      "size": 1534271,
+      "sha256": "007150374929a7d17abe047d0c50404e640ddcef12f5ffebd008c84e7fde8704"
+    },
+    {
+      "case": "freq_v3",
+      "path": "/Users/rnuli95/Downloads/JFM-paper/stingray-jfm-data/raw/startup_asymmetry_study/freq_v3/KINEMATICS.TXT",
+      "size": 1752835,
+      "sha256": "54a775e1a017f252d83e8c75b9c30dc1aaaad2c3351830374ea1a971bd08b633"
+    }
+  ]
+}

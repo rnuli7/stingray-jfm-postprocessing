@@ -25,6 +25,7 @@ from stingray_pp.plotting import (
     get_case_plot_kwargs,
     get_color,
     get_figure_size,
+    get_style_section,
     save_figure,
 )
 
@@ -699,8 +700,19 @@ def _plot_fin_cycle_evolution(
             title=panel_label,
             xlim=(0.0, None),
         )
-    format_legend(axes[0], config, loc="best", ncol=2)
-    fig.subplots_adjust(hspace=0.25, wspace=0.27)
+    handles, labels = axes[0].get_legend_handles_labels()
+    legend_style = get_style_section(config, "legend")
+    fig.legend(
+        handles,
+        labels,
+        loc="upper center",
+        bbox_to_anchor=(0.5, 1.0),
+        ncol=min(4, len(labels)),
+        frameon=legend_style.get("frameon", False),
+        handlelength=legend_style.get("handlelength", 2.0),
+        columnspacing=legend_style.get("columnspacing", 0.8),
+    )
+    fig.subplots_adjust(top=0.85, hspace=0.32, wspace=0.27)
     _save_static(fig, output_path, config)
 
 
@@ -1049,8 +1061,8 @@ def _plot_arrow_trajectory(
         "kinematics",
         ["cycle", "lateral_displacement_maneuver", "forward_displacement"],
     )
-    sample_cycles = _trajectory_sample_cycles(kinematics, time_period)
-    if sample_cycles.size == 0:
+    sample_cycles = trajectory_sample_cycles_by_case(kinematics, time_period)
+    if not sample_cycles:
         return
 
     fig, ax = create_figure(config, size_key="square")

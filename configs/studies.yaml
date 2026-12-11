@@ -75,6 +75,10 @@ studies:
         reason: >
           Wider-domain frequency rerun used only for numerical-stability
           diagnostics; do not include it in routine study or paper figures.
+      freq_v3:
+        reason: >
+          Corrected frequency rerun selected explicitly for trend review.
+          Keep routine paper figures unchanged until corrected controls exist.
 
     reference_case: "startup_inline"
 
