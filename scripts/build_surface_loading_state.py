@@ -65,6 +65,8 @@ Cluster example (ParaView 5.13.3, interactive compute node):
       --data /p/work2/rnuli95/rerun_fixed/freq_v2/INSTANTANEOUS/VTK_P3D/P3D00000100.vtk \\
       --save-state loads_P3D00000100.pvsm --summary-json loads_P3D00000100.json \\
       --render-dir renders
+Batch (Slurm, one or more steps, state + renders + draft figure per step):
+  STEPS="100 110" sbatch hpc/paraview/build_surface_loading.sbatch
 The body pose is read from <case>/RESTART_RIGID/RIGID<step>_POSITION.DAT next to the
 INSTANTANEOUS folder unless --rigid or --center is given.
 """
