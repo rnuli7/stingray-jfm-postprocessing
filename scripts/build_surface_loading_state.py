@@ -35,18 +35,23 @@ GUI. The region of interest and the sample offset are fixed for the frame the st
 built for: re-run this script for another frame instead of switching files in the GUI.
 
 Cluster example (ParaView 5.13.3):
-  pvpython scripts/build_surface_loading_state.py \\
+  pvpython --force-offscreen-rendering scripts/build_surface_loading_state.py \\
       --base-state wake.pvsm \\
-      --data /p/work/rnuli95/power_fix/freq/INSTANTANEOUS/VTK_P3D/P3D00000100.vtk \\
+      --data /p/work2/rnuli95/rerun_fixed/freq_v2/INSTANTANEOUS/VTK_P3D/P3D00000100.vtk \\
       --save-state loads_P3D00000100.pvsm
 The body pose is read from <case>/RESTART_RIGID/RIGID<step>_POSITION.DAT next to the
 INSTANTANEOUS folder unless --rigid or --center is given.
+
+Building the state renders nothing and opens no window, so it runs on a login node
+without a working OpenGL display. Only --screenshot-prefix renders; use it where
+ParaView can render (the GUI desktop session, or a node with offscreen rendering).
 """
 
 from __future__ import annotations
 
 import argparse
 import builtins
+import functools
 import json
 import math
 import re
@@ -60,6 +65,8 @@ import paraview.simple as pvs
 from paraview import servermanager as sm
 from vtkmodules.numpy_interface import dataset_adapter as dsa
 from vtkmodules.util.numpy_support import vtk_to_numpy
+
+print = functools.partial(builtins.print, flush=True)  # progress stays visible if ParaView aborts
 
 # src/stingray_pp/surface_loading.py SurfaceLoadingConfig defaults
 BODY_BOUNDS = (-0.56, 0.58, -0.32, 0.34, -0.57, 0.57)
@@ -344,6 +351,21 @@ PANELS = [
 CELLS = [3, 9, 10, 5, 13, 14]  # 2x3 layout cells after the splits in make_layout()
 
 
+def create_view(xml_name):
+    """simple.CreateView without its window interactor.
+
+    simple.CreateView also builds an interactor, which opens an OpenGL window; on a node
+    without a usable X/GLX display that aborts ParaView. A state needs no window: the GUI
+    adds its own interactors when it loads the state.
+    """
+    view = sm._create_view(xml_name)
+    controller = sm.ParaViewPipelineController()
+    controller.PreInitializeProxy(view)
+    controller.PostInitializeProxy(view)
+    controller.RegisterViewProxy(view, None)
+    return view
+
+
 def make_layout(name, panels, loads, integ, limits, cam):
     layout = pvs.CreateLayout(name=name)
     layout.SplitVertical(0, 0.5)
@@ -353,7 +375,7 @@ def make_layout(name, panels, loads, integ, limits, cam):
     layout.SplitHorizontal(6, 0.5)
     views = []
     for cell, (array, title, group, label) in zip(CELLS, panels):
-        view = pvs.CreateView("RenderView")
+        view = create_view("RenderView")
         layout.AssignView(cell, view)
         view.UseColorPaletteForBackground = 0
         view.Background = [1.0, 1.0, 1.0]
@@ -559,7 +581,7 @@ def main() -> None:
         layouts[name] = make_layout(name, PANELS, loads, integ, limits, cam)
 
     sheet_layout = pvs.CreateLayout(name="Loads totals")
-    sheet = pvs.CreateView("SpreadSheetView")
+    sheet = create_view("SpreadSheetView")
     sheet_layout.AssignView(0, sheet)
     sdisp = pvs.Show(integ, sheet)
     sheet.FieldAssociation = "Point Data"
@@ -570,13 +592,6 @@ def main() -> None:
     pvs.SaveState(str(args.save_state))
     print(f"\nwrote state: {args.save_state}")
 
-    if args.screenshot_prefix is not None:
-        for name, (layout, views) in layouts.items():
-            layout.SetSize(1800, 1000)
-            out = Path(f"{args.screenshot_prefix}_{name.split()[-1]}.png")
-            pvs.SaveScreenshot(str(out), layout)
-            print(f"wrote screenshot: {out}")
-
     if args.summary_json is not None:
         args.summary_json.write_text(json.dumps({
             "volume": str(data), "pose_source": pose_source, "com": center.tolist(), "rot_world_to_body": rot.tolist(),
@@ -584,6 +599,13 @@ def main() -> None:
             "axes": args.axes, "open_edges": open_edges, "limits": limits, "integrals": totals,
         }, indent=2))
         print(f"wrote summary: {args.summary_json}")
+
+    if args.screenshot_prefix is not None:  # the only step that needs OpenGL
+        for name, (layout, views) in layouts.items():
+            layout.SetSize(1800, 1000)
+            out = Path(f"{args.screenshot_prefix}_{name.split()[-1]}.png")
+            pvs.SaveScreenshot(str(out), layout)
+            print(f"wrote screenshot: {out}")
 
 
 if __name__ == "__main__":
